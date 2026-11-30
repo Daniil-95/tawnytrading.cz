@@ -1,0 +1,19 @@
+{layout '../../@layout.latte'}
+
+{block content}
+<main id="main" class="admin-page">
+	<section class="admin-panel login-panel" aria-labelledby="login-title">
+		<span class="accent-line" aria-hidden="true"></span>
+		<h1 id="login-title">Přihlášení do administrace</h1>
+		<p>Správa referencí společnosti TAWNY TRADING.</p>
+		<form method="post" action="{$basePath}/admin/prihlaseni/" class="admin-form">
+			<input type="hidden" name="csrf" value="{$csrfToken}">
+			<label for="username">Uživatelské jméno</label>
+			<input id="username" name="username" type="text" maxlength="100" autocomplete="username" required>
+			<label for="password">Heslo</label>
+			<input id="password" name="password" type="password" maxlength="1024" autocomplete="current-password" required>
+			<button class="button button--primary" type="submit">Přihlásit se</button>
+		</form>
+	</section>
+</main>
+{/block}

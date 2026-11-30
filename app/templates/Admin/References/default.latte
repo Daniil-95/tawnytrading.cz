@@ -1,0 +1,55 @@
+{layout '../../@layout.latte'}
+
+{block content}
+<main id="main" class="admin-page admin-page--wide">
+	<div class="admin-heading">
+		<div>
+			<span class="eyebrow">Administrace</span>
+			<h1>Správa referencí</h1>
+			<p>Přihlášený uživatel: <strong>{$username}</strong></p>
+		</div>
+		<form method="post" action="{$basePath}/admin/reference/">
+			<input type="hidden" name="csrf" value="{$csrfToken}">
+			<input type="hidden" name="operation" value="logout">
+			<button class="button button--outline" type="submit">Odhlásit se</button>
+		</form>
+	</div>
+
+	<section class="admin-panel" id="edit-form" aria-labelledby="form-title">
+		<h2 id="form-title">{if $editingReference}Upravit referenci{else}Přidat referenci{/if}</h2>
+		<form method="post" action="{$basePath}/admin/reference/" class="admin-form admin-form--inline">
+			<input type="hidden" name="csrf" value="{$csrfToken}">
+			{if $editingReference}<input type="hidden" name="operation" value="edit"><input type="hidden" name="id" value="{$editingReference['id']}">{else}<input type="hidden" name="operation" value="add">{/if}
+			<label for="title">Název reference</label>
+			<input id="title" name="title" type="text" maxlength="255" required value="{if $editingReference}{$editingReference['title']}{/if}">
+			<div class="form-actions"><button class="button button--primary" type="submit">{if $editingReference}Uložit změny{else}Přidat referenci{/if}</button>{if $editingReference}<a href="{$basePath}/admin/reference/" class="text-link">Zrušit úpravu</a>{/if}</div>
+		</form>
+	</section>
+
+	<section class="admin-list" aria-labelledby="list-title">
+		<div class="admin-list-heading"><h2 id="list-title">Veřejné reference</h2><span>{$references|length} položek</span></div>
+		<ol class="admin-reference-list">
+			{foreach $references as $reference}
+				<li>
+					<span class="admin-reference-title">{$reference['title']}</span>
+					<div class="reference-controls">
+						<form method="post" action="{$basePath}/admin/reference/" aria-label="Posunout výš">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="move-up"><input type="hidden" name="id" value="{$reference['id']}">
+							<button type="submit" class="icon-button" aria-label="Posunout výš">↑</button>
+						</form>
+						<form method="post" action="{$basePath}/admin/reference/" aria-label="Posunout níž">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="move-down"><input type="hidden" name="id" value="{$reference['id']}">
+							<button type="submit" class="icon-button" aria-label="Posunout níž">↓</button>
+						</form>
+						<a class="icon-button" href="{$basePath}/admin/reference/?edit={$reference['id']}#edit-form" aria-label="Upravit referenci">Upravit</a>
+						<form method="post" action="{$basePath}/admin/reference/" aria-label="Odstranit referenci">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="delete"><input type="hidden" name="id" value="{$reference['id']}">
+							<button type="submit" class="icon-button icon-button--delete" aria-label="Odstranit referenci" data-confirm="Opravdu chcete odstranit tuto referenci?">Smazat</button>
+						</form>
+					</div>
+				</li>
+			{/foreach}
+		</ol>
+	</section>
+</main>
+{/block}

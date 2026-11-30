@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#102a4c">
+	<meta name="description" content="{$metaDescription}">
+	<meta name="robots" content="{$isAdmin ? 'noindex, nofollow' : 'index, follow'}">
+	<link rel="canonical" href="{$canonicalUrl}">
+	<meta property="og:type" content="website">
+	<meta property="og:locale" content="cs_CZ">
+	<meta property="og:site_name" content="TAWNY TRADING s.r.o.">
+	<meta property="og:title" content="{$pageTitle}">
+	<meta property="og:description" content="{$metaDescription}">
+	<meta property="og:url" content="{$canonicalUrl}">
+	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="{$basePath}/assets/css/site.css">
+	<script src="{$basePath}/assets/js/site.js" defer></script>
+	<title>{$pageTitle}</title>
+</head>
+<body>
+	<a class="skip-link" href="#main">Přejít na obsah</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
+				<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
+				<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
+			</a>
+
+			{if $isAdmin}
+				<div class="admin-header-label"><span>Administrace</span><a href="{$basePath}/">Zpět na web</a></div>
+			{else}
+				<details class="site-navigation">
+					<summary aria-label="Otevřít navigaci">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+						<span>Menu</span>
+					</summary>
+					<nav aria-label="Hlavní navigace">
+						<a href="{$basePath}/#sluzby">Služby</a>
+						<a href="{$basePath}/#reference">Reference</a>
+						<a href="{$basePath}/#o-spolecnosti">O společnosti</a>
+						<a href="{$basePath}/#kontakt">Kontakt</a>
+					</nav>
+				</details>
+				<a class="header-phone" href="tel:+420777300131" aria-label="Zavolat na číslo +420 777 300 131">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg>
+					<span class="header-phone-number">+420 777 300 131</span>
+				</a>
+			{/if}
+		</div>
+	</header>
+
+	{if $isAdmin}
+		{foreach $flashes as $flash}
+			<div class="flash-message flash-message--{$flash->type}" role="status">{$flash->message}</div>
+		{/foreach}
+	{/if}
+
+	{include content}
+
+	<footer class="site-footer">
+		<div class="footer-main">
+			<a class="brand brand--footer" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
+				<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
+				<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
+			</a>
+			<div class="company-details">
+				<span>IČ: 04702972</span>
+				<span>DIČ: CZ04702972</span>
+				<span>Městský soud v Praze, oddíl C, vložka 252365</span>
+			</div>
+			<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
+		</div>
+		<p class="cookie-note">Web používá pouze nezbytné technické cookies potřebné pro jeho správné fungování. Nepoužíváme analytické ani marketingové cookies.</p>
+	</footer>
+</body>
+</html>
