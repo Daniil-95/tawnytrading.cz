@@ -1,0 +1,10 @@
+{block content}
+<main id="main" class="error-page">
+	<div class="error-page-card">
+		<span class="eyebrow">{if $isNotFound}404 — nenalezeno{elseif $isClientError}Požadavek nelze zpracovat{else}Chyba serveru{/if}</span>
+		<h1>{if $isNotFound}Tuto stránku jsme nenašli.{elseif $isClientError}Požadavek se nepodařilo ověřit.{else}Stránku se nepodařilo zobrazit.{/if}</h1>
+		<p>{if $isNotFound}Odkaz může být zastaralý nebo adresa není správná.{else}Zkuste to prosím později nebo se vraťte na hlavní stránku.{/if}</p>
+		<a class="button button--primary" href="{$basePath}/">Zpět na hlavní stránku</a>
+	</div>
+</main>
+{/block}

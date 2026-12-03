@@ -1,0 +1,23 @@
+{block content}
+<main id="main" class="admin-page">
+	<div class="admin-editor">
+		<div class="admin-heading"><div><span class="eyebrow">Viditelnost ve vyhledávačích</span><h1>SEO</h1><p>Google Analytics zůstává vypnutý. Sitemap a robots.txt jsou spravovány samostatně.</p></div></div>
+		<section class="admin-panel">
+			<form method="post" action="{$basePath}/admin/seo/" class="admin-form">
+				<input type="hidden" name="csrf" value="{$csrfToken}">
+				{foreach $fields as $key => $field}
+					<div class="admin-field">
+						<label for="seo-{$key}">{$field['label']}</label>
+						{if $field['rows'] > 1}
+							<textarea id="seo-{$key}" name="content[{$key}]" rows="{$field['rows']}" maxlength="1000" required>{$values[$key]}</textarea>
+						{else}
+							<input id="seo-{$key}" name="content[{$key}]" type="text" maxlength="1000" value="{$values[$key]}"{if $key !== 'seo.search_console_verification'} required{/if}>
+						{/if}
+					</div>
+				{/foreach}
+				<button class="button button--primary" type="submit">Uložit nastavení SEO</button>
+			</form>
+		</section>
+	</div>
+</main>
+{/block}

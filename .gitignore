@@ -4,6 +4,8 @@
 /app/config/*local*.neon
 /app/config/*secret*.neon
 /source-assets/
+/www/assets/uploads/*
+!/www/assets/uploads/.htaccess
 
 # Environment secrets and private keys
 .env
@@ -18,7 +20,6 @@
 # Database exports and local backups
 *.sql
 !database/schema.sql
-!database/seed.sql
 *.sql.gz
 *.dump
 *.bak

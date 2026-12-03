@@ -4,19 +4,22 @@ declare(strict_types=1);
 namespace App\AdminModule\Presenters;
 
 use App\Common\BasePresenter;
+use App\Security\LoginRateLimiter;
 use App\Security\AdminAuthenticator;
 
 final class LoginPresenter extends BasePresenter
 {
-	public function __construct(private readonly AdminAuthenticator $authenticator)
-	{
+	public function __construct(
+		private readonly AdminAuthenticator $authenticator,
+		private readonly LoginRateLimiter $rateLimiter,
+	) {
 		parent::__construct();
 	}
 
 	public function renderDefault(): void
 	{
 		if (!empty($this->adminSession()->userId)) {
-			$this->redirect(':Admin:References:default');
+			$this->redirect(':Admin:Dashboard:default');
 		}
 
 		$this->template->pageTitle = 'Přihlášení do administrace | TAWNY TRADING';
@@ -42,6 +45,15 @@ final class LoginPresenter extends BasePresenter
 			return;
 		}
 
+		$remoteAddress = $this->getHttpRequest()->getRemoteAddress();
+		if ($remoteAddress === null) {
+			throw new \RuntimeException('Nelze zjistit adresu klienta pro ochranu přihlášení.');
+		}
+		if ($this->rateLimiter->isBlocked($remoteAddress)) {
+			$this->flashMessage('Příliš mnoho neúspěšných pokusů z této sítě. Zkuste to znovu za 15 minut.', 'error');
+			return;
+		}
+
 		$session = $this->adminSession();
 		$now = time();
 		if (is_int($session->lockedUntil ?? null) && $session->lockedUntil > $now) {
@@ -51,16 +63,23 @@ final class LoginPresenter extends BasePresenter
 
 		$identity = $this->authenticator->authenticate($username, $password);
 		if ($identity === null) {
+			$blocked = $this->rateLimiter->recordFailure($remoteAddress);
 			$attempts = (int) ($session->loginAttempts ?? 0) + 1;
 			$session->loginAttempts = $attempts;
 			if ($attempts >= 5) {
 				$session->lockedUntil = $now + 900;
 				$session->loginAttempts = 0;
 			}
-			$this->flashMessage('Přihlášení se nezdařilo. Zkontrolujte uživatelské jméno a heslo.', 'error');
+			$this->flashMessage(
+				$blocked
+					? 'Příliš mnoho neúspěšných pokusů z této sítě. Zkuste to znovu za 15 minut.'
+					: 'Přihlášení se nezdařilo. Zkontrolujte uživatelské jméno a heslo.',
+				'error',
+			);
 			return;
 		}
 
+		$this->rateLimiter->clear($remoteAddress);
 		$this->getSession()->start();
 		session_regenerate_id(true);
 		$session = $this->adminSession();
@@ -71,6 +90,6 @@ final class LoginPresenter extends BasePresenter
 		$session->csrfToken = bin2hex(random_bytes(32));
 		$session->setExpiration('2 hours');
 
-		$this->redirect(':Admin:References:default');
+		$this->redirect(':Admin:Dashboard:default');
 	}
 }

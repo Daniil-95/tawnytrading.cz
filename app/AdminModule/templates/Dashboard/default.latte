@@ -1,0 +1,22 @@
+{block content}
+<main id="main" class="admin-page">
+	<div class="admin-dashboard">
+		<div class="admin-heading">
+			<div>
+				<span class="eyebrow">Administrace</span>
+				<h1>Přehled</h1>
+				<p>Vyberte část webu, kterou chcete upravit.</p>
+			</div>
+		</div>
+		<div class="admin-card-grid">
+			<a class="admin-card" href="{$basePath}/admin/obsah/"><strong>Obsah a kontakty</strong><span>Texty hlavní stránky, služby a kontaktní údaje</span></a>
+			<a class="admin-card" href="{$basePath}/admin/navigace/"><strong>Navigace</strong><span>Popisky, cíle a pořadí odkazů</span></a>
+			<a class="admin-card" href="{$basePath}/admin/reference/"><strong>Reference</strong><span>Přidávání, úprava a řazení referencí</span></a>
+			<a class="admin-card" href="{$basePath}/admin/fotografie/"><strong>Fotografie</strong><span>Nahrání optimalizovaných obrázků</span></a>
+			<a class="admin-card" href="{$basePath}/admin/gdpr/"><strong>Ochrana osobních údajů</strong><span>Úprava sekcí stránky GDPR</span></a>
+			<a class="admin-card" href="{$basePath}/admin/seo/"><strong>SEO</strong><span>Metadata a Google Search Console</span></a>
+			<a class="admin-card" href="{$basePath}/admin/uzivatele/"><strong>Administrátoři</strong><span>Správa účtů se stejnými právy</span></a>
+		</div>
+	</div>
+</main>
+{/block}

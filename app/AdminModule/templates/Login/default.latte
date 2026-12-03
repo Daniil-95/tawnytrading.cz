@@ -1,12 +1,9 @@
 {block content}
 <main id="main" class="admin-page">
-	<div class="login-return">
-		<a class="button button--outline" href="{$basePath}/">← Zpět na web</a>
-	</div>
 	<section class="admin-panel login-panel" aria-labelledby="login-title">
 		<span class="accent-line" aria-hidden="true"></span>
 		<h1 id="login-title">Přihlášení do administrace</h1>
-		<p>Správa referencí společnosti TAWNY TRADING.</p>
+		<p>Správa obsahu a nastavení webu TAWNY TRADING.</p>
 		<form method="post" action="{$basePath}/admin/prihlaseni/" class="admin-form">
 			<input type="hidden" name="csrf" value="{$csrfToken}">
 			<label for="username">Uživatelské jméno</label>

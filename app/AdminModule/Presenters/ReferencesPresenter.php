@@ -3,30 +3,21 @@ declare(strict_types=1);
 
 namespace App\AdminModule\Presenters;
 
-use App\Common\BasePresenter;
 use App\Model\ReferenceRepository;
 
-final class ReferencesPresenter extends BasePresenter
+final class ReferencesPresenter extends AuthenticatedPresenter
 {
 	public function __construct(private readonly ReferenceRepository $references)
 	{
 		parent::__construct();
 	}
 
-	protected function startup(): void
+	public function renderDefault(?int $edit = null): void
 	{
-		parent::startup();
-		if (empty($this->adminSession()->userId)) {
-			$this->redirect(':Admin:Login:default');
-		}
-
 		if ($this->getHttpRequest()->isMethod('POST')) {
 			$this->processPost();
 		}
-	}
 
-	public function renderDefault(?int $edit = null): void
-	{
 		$allReferences = $this->references->all();
 		$editing = null;
 		if ($edit !== null) {
@@ -41,7 +32,6 @@ final class ReferencesPresenter extends BasePresenter
 		$this->template->canonicalUrl = 'https://tawnytrading.cz/admin/reference/';
 		$this->template->isAdmin = true;
 		$this->template->csrfToken = $this->getCsrfToken();
-		$this->template->username = (string) ($this->adminSession()->username ?? '');
 		$this->template->references = $allReferences;
 		$this->template->editingReference = $editing;
 	}
@@ -52,13 +42,6 @@ final class ReferencesPresenter extends BasePresenter
 		$this->requireValidCsrf($post['csrf'] ?? null);
 		$operation = $post['operation'] ?? null;
 		$id = filter_var($post['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-
-		if ($operation === 'logout') {
-			$this->getSession()->start();
-			$this->adminSession()->remove();
-			session_regenerate_id(true);
-			$this->redirect(':Admin:Login:default');
-		}
 
 		if ($operation === 'add' || $operation === 'edit') {
 			$title = $this->validateTitle($post['title'] ?? null);

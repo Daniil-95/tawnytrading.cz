@@ -5,6 +5,7 @@ parameters:
 		password: ''
 
 application:
+	errorPresenter: Front:Error
 	mapping:
 		Front: App\FrontModule\Presenters\*Presenter
 		Admin: App\AdminModule\Presenters\*Presenter
@@ -13,4 +14,10 @@ services:
 	router: App\Common\RouterFactory::createRouter
 	databaseConnectionFactory: App\Model\DatabaseConnectionFactory(%database.dsn%, %database.user%, %database.password%)
 	referenceRepository: App\Model\ReferenceRepository
+	siteContentRepository: App\Model\SiteContentRepository
+	navigationRepository: App\Model\NavigationRepository
+	legalSectionRepository: App\Model\LegalSectionRepository
+	adminUserRepository: App\Model\AdminUserRepository
 	adminAuthenticator: App\Security\AdminAuthenticator
+	loginRateLimiter: App\Security\LoginRateLimiter
+	responsiveImageManager: App\Model\ResponsiveImageManager

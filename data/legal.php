@@ -19,7 +19,8 @@ return [
 	[
 		'heading' => 'Jaké údaje zpracováváme a proč',
 		'paragraphs' => [
-			'Zpracováváme pouze osobní údaje, které nám sami poskytnete při komunikaci, zejména jméno, e-mailovou adresu, telefonní číslo a údaje uvedené v poptávce či objednávce.',
+			'Při komunikaci zpracováváme osobní údaje, které nám sami poskytnete, zejména jméno, e-mailovou adresu, telefonní číslo a údaje uvedené v poptávce či objednávce.',
+			'Při přihlášení do administrace zpracováváme také pseudonymizovaný identifikátor síťové adresy, a to pouze pro dočasné omezení opakovaných neúspěšných pokusů o přihlášení.',
 			'Tyto údaje používáme výhradně pro:',
 		],
 		'list' => [

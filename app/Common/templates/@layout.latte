@@ -5,7 +5,8 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="theme-color" content="#102a4c">
 	<meta name="description" content="{$metaDescription}">
-	<meta name="robots" content="{$isAdmin ? 'noindex, nofollow' : 'index, follow'}">
+	{if $searchConsoleVerification !== ''}<meta name="google-site-verification" content="{$searchConsoleVerification}">{/if}
+	<meta name="robots" content="{$isAdmin || $noIndex ? 'noindex, nofollow' : 'index, follow'}">
 	<link rel="canonical" href="{$canonicalUrl}">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="cs_CZ">
@@ -28,7 +29,33 @@
 			</a>
 
 			{if $isAdmin}
-				<div class="admin-header-label"><span>Administrace</span></div>
+				{if $isAuthenticatedAdmin}
+					<div class="site-navigation admin-site-navigation">
+						<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci administrace" aria-expanded="false" aria-controls="admin-navigation">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+							<span>Administrace</span>
+						</button>
+						<nav id="admin-navigation" aria-label="Navigace administrace">
+							<a href="{$basePath}/admin/">Přehled</a>
+							<a href="{$basePath}/admin/obsah/">Obsah a kontakty</a>
+							<a href="{$basePath}/admin/navigace/">Navigace</a>
+							<a href="{$basePath}/admin/reference/">Reference</a>
+							<a href="{$basePath}/admin/fotografie/">Fotografie</a>
+							<a href="{$basePath}/admin/gdpr/">GDPR</a>
+							<a href="{$basePath}/admin/seo/">SEO</a>
+							<a href="{$basePath}/admin/uzivatele/">Uživatelé</a>
+							<a href="{$basePath}/">Zobrazit web</a>
+							<form method="post" action="{$basePath}/admin/">
+								<input type="hidden" name="csrf" value="{$csrfToken}">
+								<input type="hidden" name="operation" value="logout">
+								<button type="submit">Odhlásit se</button>
+							</form>
+						</nav>
+					</div>
+					<span class="admin-user-label">{$username}</span>
+				{else}
+					<div class="admin-header-label"><a href="{$basePath}/">← Zpět na web</a></div>
+				{/if}
 			{else}
 				<div class="site-navigation">
 					<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="primary-navigation">
@@ -36,19 +63,16 @@
 						<span>Menu</span>
 					</button>
 					<nav id="primary-navigation" aria-label="Hlavní navigace">
-						<a href="{$basePath}/#sluzby">Služby</a>
-						<a href="{$basePath}/#o-spolecnosti">O společnosti</a>
-						<a href="{$basePath}/#reference">Reference</a>
-						<a href="{$basePath}/#kontakt">Kontakt</a>
+						<a n:foreach="$navigation as $item" href="{$basePath}/{$item['target']}">{$item['label']}</a>
 						<a class="admin-access" href="{$basePath}/admin/prihlaseni/" aria-label="Přihlášení do administrace" title="Přihlášení do administrace">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
 							<span class="admin-access-label">Administrace</span>
 						</a>
 					</nav>
 				</div>
-				<a class="header-phone" href="tel:+420777300131" aria-label="Zavolat na číslo +420 777 300 131">
+				<a class="header-phone" href="{$phoneHref}" aria-label="Zavolat na číslo {$content['contact.phone']}">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg>
-					<span class="header-phone-number">+420 777 300 131</span>
+					<span class="header-phone-number">{$content['contact.phone']}</span>
 				</a>
 			{/if}
 		</div>
@@ -68,14 +92,16 @@
 				<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
 				<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
 			</a>
-			<div class="company-details">
-				<span>IČ: 04702972</span>
-				<span>DIČ: CZ04702972</span>
-				<span>Městský soud v Praze, oddíl C, vložka 252365</span>
-			</div>
-			<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
+			{if !$isAdmin}
+				<div class="company-details">
+					<span>IČ: {$content['company.ico']}</span>
+					<span>DIČ: {$content['company.dic']}</span>
+					<span>{$content['company.registry']}</span>
+				</div>
+				<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
+			{/if}
 		</div>
-		<p class="cookie-note">Web používá pouze nezbytné technické cookies potřebné pro jeho správné fungování. Nepoužíváme analytické ani marketingové cookies.</p>
+		{if !$isAdmin}<p class="cookie-note">{$content['footer.cookie_note']}</p>{/if}
 	</footer>
 </body>
 </html>

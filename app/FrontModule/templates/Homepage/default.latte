@@ -4,11 +4,11 @@
 		<div class="hero-inner">
 			<div class="hero-copy">
 				<span class="accent-line" aria-hidden="true"></span>
-				<h1 id="hero-title">Odborná akustika<br class="desktop-break"> pro stavby i jejich okolí</h1>
-				<p class="hero-intro">Měření hluku <span>·</span> Akustické studie <span>·</span> Návrhy technických opatření</p>
+				<h1 id="hero-title">{foreach $heroTitleLines as $line}{if !$iterator->first}<br class="desktop-break">{/if}{$line}{/foreach}</h1>
+				<p class="hero-intro">{$content['home.hero.intro']}</p>
 				<div class="hero-actions">
-					<a class="button button--primary" href="#kontakt">Probrat váš projekt <span aria-hidden="true">→</span></a>
-					<a class="button button--outline" href="#sluzby">Naše služby <span aria-hidden="true">→</span></a>
+					<a class="button button--primary" href="#kontakt">{$content['home.hero.primary_label']} <span aria-hidden="true">→</span></a>
+					<a class="button button--outline" href="#sluzby">{$content['home.hero.secondary_label']} <span aria-hidden="true">→</span></a>
 				</div>
 				<div class="sound-scale" aria-hidden="true">
 					<svg class="waveform" viewBox="0 0 380 68" preserveAspectRatio="none"><path d="M2 35h2m5-10v20m8-28v36m8-42v48m8-39v30m8-22v14m8-8v4m8-14v24m8-32v40m8-47v54m8-40v26m8-18v10m8-14v18m8-10v2m8-22v42m8-34v26m8-18v10m8-23v36m8-44v52m8-59v66m8-46v26m8-18v10m8-14v18m8-27v36m8-45v54m8-62v68m8-50v32m8-22v12m8-16v20m8-12v4m8-29v54m8-43v32m8-22v12m8-30v48m8-56v64m8-42v20m8-14v8m8-4v0m8-24v48m8-37v26m8-16v6m8-12v18m8-33v48m8-56v64m8-42v20m8-14v8m8-20v32m8-40v48m8-31v14m8-8v2m8-13v24m8-30v36m8-21v6m8-4v2m8-10v16m8-20v24m8-12v0"/></svg>
@@ -18,13 +18,13 @@
 
 			<div class="hero-gallery" aria-label="Fotografie z akustických měření">
 				<figure class="hero-photo hero-photo--main">
-					<img src="{$basePath}/assets/images/outdoor-measurement.jpg" width="1800" height="810" alt="Přenosné měřicí vybavení při venkovním měření hluku" fetchpriority="high">
+					<img src="{$basePath}/{$content['home.image.hero_main']}" {if $imageSources['hero_main'] !== ''}srcset="{$imageSources['hero_main']}"{/if} sizes="(max-width: 820px) 100vw, 52vw" width="1800" height="810" alt="Přenosné měřicí vybavení při venkovním měření hluku" fetchpriority="high">
 				</figure>
 				<figure class="hero-photo hero-photo--equipment">
-					<img src="{$basePath}/assets/images/measurement-meter-outdoor.jpg" width="1800" height="811" alt="Zvukoměr připravený k venkovnímu měření" fetchpriority="high">
+					<img src="{$basePath}/{$content['home.image.hero_equipment']}" {if $imageSources['hero_equipment'] !== ''}srcset="{$imageSources['hero_equipment']}"{/if} sizes="(max-width: 820px) 100vw, 20vw" width="1800" height="811" alt="Zvukoměr připravený k venkovnímu měření" loading="lazy">
 				</figure>
 				<figure class="hero-photo hero-photo--room">
-					<img src="{$basePath}/assets/images/measurement-room.jpg" width="1800" height="1350" alt="Akustické měření v interiéru s měřicím přístrojem na stativu" fetchpriority="high">
+					<img src="{$basePath}/{$content['home.image.hero_room']}" {if $imageSources['hero_room'] !== ''}srcset="{$imageSources['hero_room']}"{/if} sizes="(max-width: 820px) 100vw, 20vw" width="1800" height="1350" alt="Akustické měření v interiéru s měřicím přístrojem na stativu" loading="lazy">
 				</figure>
 			</div>
 		</div>
@@ -33,63 +33,43 @@
 	<section class="services section" id="sluzby" aria-labelledby="services-title">
 		<div class="content-wrap">
 			<div class="section-heading">
-				<h2 id="services-title">Naše služby</h2>
+				<h2 id="services-title">{$content['home.services.title']}</h2>
 				<span class="accent-line" aria-hidden="true"></span>
 			</div>
 			<div class="service-grid">
 				<article class="service-item">
 					<div class="service-top"><span class="service-number">01</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M24 16v32M40 16v32M16 24v16M48 24v16M8 28v8M56 28v8"/></svg></div>
-					<h3>Měření hluku</h3>
-					<p>Provádíme měření hluku v různých prostředích a situacích:</p>
-					<ul>
-						<li>Hluk ke kolaudaci staveb — obytné i komerční budovy, obchodní centra, silnice, železnice, letiště a tunely.</li>
-						<li>Hluk v pracovním prostředí — kanceláře, restaurace a dílny.</li>
-						<li>Hluk v chráněných prostorech — byty, školy, školky a lékařská zařízení.</li>
-						<li>Hluk od technického vybavení staveb — VZT, chlazení, vytápění, výtahy a tepelná čerpadla.</li>
-						<li>Hluk od dopravy — pro účely akustických studií a návrhů plášťů budov včetně oken.</li>
-						<li>Vzduchová a kročejová neprůzvučnost stavebních konstrukcí a měření doby dozvuku.</li>
-						<li>Hluk od stavební činnosti a hudebních produkcí.</li>
-					</ul>
+					<h3>{$services[0]['title']}</h3>
+					<p>{$services[0]['intro']}</p>
+					<ul>{foreach $services[0]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
 				</article>
 				<article class="service-item">
 					<div class="service-top"><span class="service-number">02</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 8 24 13-24 13L8 21 32 8Zm-24 21 24 13 24-13M8 40l24 13 24-13"/></svg></div>
-					<h3>Akustické studie</h3>
-					<p>S využitím moderních predikčních programů posuzujeme a navrhujeme:</p>
-					<ul>
-						<li>Vliv okolí na plánovaný objekt.</li>
-						<li>Vliv plánovaného objektu na okolí.</li>
-						<li>Vliv technického vybavení objektu na okolí.</li>
-						<li>Vliv technického vybavení objektu na vlastní objekt.</li>
-						<li>Návrhy a posouzení stavebních konstrukcí z hlediska vzduchové a kročejové neprůzvučnosti, včetně jejich optimalizace.</li>
-					</ul>
+					<h3>{$services[1]['title']}</h3>
+					<p>{$services[1]['intro']}</p>
+					<ul>{foreach $services[1]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
 				</article>
 				<article class="service-item">
 					<div class="service-top"><span class="service-number">03</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m26 6 1-4h10l1 4 5 2 4-2 7 7-2 4 2 5 4 1v10l-4 1-2 5 2 4-7 7-4-2-5 2-1 4H27l-1-4-5-2-4 2-7-7 2-4-2-5-4-1V23l4-1 2-5-2-4 7-7 4 2 5-2Zm6 13a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" transform="translate(1 4) scale(.91)"/></svg></div>
-					<h3>Návrhy technických opatření</h3>
-					<p>Navrhujeme efektivní řešení pro omezení a snížení hluku:</p>
-					<ul>
-						<li>Návrhy akustických zástěn a krytů.</li>
-						<li>Návrhy uložení strojů a zařízení.</li>
-						<li>Návrhy pro odhlučnění staveb a areálů.</li>
-						<li>Návrhy pro odhlučnění restaurací a hudebních klubů.</li>
-						<li>Řešení prostorové akustiky.</li>
-					</ul>
+					<h3>{$services[2]['title']}</h3>
+					<p>{$services[2]['intro']}</p>
+					<ul>{foreach $services[2]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
 				</article>
 			</div>
 		</div>
 	</section>
 
 	<section class="about" id="o-spolecnosti" aria-labelledby="about-title">
-		<div class="about-image"><img src="{$basePath}/assets/images/about-roadside.jpg" width="1800" height="811" loading="lazy" alt="Měřicí mikrofon při sledování hluku z okolní komunikace"></div>
+		<div class="about-image"><img src="{$basePath}/{$content['home.image.about']}" {if $imageSources['about'] !== ''}srcset="{$imageSources['about']}"{/if} sizes="(max-width: 820px) 100vw, 59vw" width="1800" height="811" loading="lazy" alt="Měřicí mikrofon při sledování hluku z okolní komunikace"></div>
 		<div class="about-copy">
-			<div class="section-heading"><h2 id="about-title">O společnosti</h2><span class="accent-line" aria-hidden="true"></span></div>
-			<p>TAWNY TRADING s.r.o. se zabývá měřením hluku, zpracováním akustických studií a návrhy technických opatření.</p>
+			<div class="section-heading"><h2 id="about-title">{$content['home.about.title']}</h2><span class="accent-line" aria-hidden="true"></span></div>
+			<p>{$content['home.about.text']}</p>
 		</div>
 	</section>
 
 	<section class="references section" id="reference" aria-labelledby="references-title">
 		<div class="content-wrap">
-			<div class="section-heading"><h2 id="references-title">Reference</h2><span class="accent-line" aria-hidden="true"></span></div>
+			<div class="section-heading"><h2 id="references-title">{$content['home.references.title']}</h2><span class="accent-line" aria-hidden="true"></span></div>
 			<ol class="reference-list">
 				{foreach $references as $reference}
 					<li>{$reference['title']}</li>
@@ -101,22 +81,22 @@
 	<section class="contact" id="kontakt" aria-labelledby="contact-title">
 		<div class="contact-dark">
 			<div class="contact-inner">
-				<div class="section-heading section-heading--light"><h2 id="contact-title">Kontakt</h2><span class="accent-line" aria-hidden="true"></span></div>
+				<div class="section-heading section-heading--light"><h2 id="contact-title">{$content['home.contact.title']}</h2><span class="accent-line" aria-hidden="true"></span></div>
 				<div class="contact-details">
-					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M3 6h3m12 0h3M12 1v3"/></svg><span>Jaroslav Konopa – jednatel</span></p>
-					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg><a href="tel:+420777300131">+420 777 300 131</a></p>
-					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><a href="mailto:info@tawnytrading.cz">info@tawnytrading.cz</a></p>
+					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M3 6h3m12 0h3M12 1v3"/></svg><span>{$content['contact.person']}</span></p>
+					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg><a href="{$phoneHref}">{$content['contact.phone']}</a></p>
+					<p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><a href="mailto:{$content['contact.email']}">{$content['contact.email']}</a></p>
 				</div>
 			</div>
 		</div>
 		<div class="contact-light">
 			<div class="address-block">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg>
-				<address><strong>Sídlo firmy</strong><br>TAWNY TRADING s.r.o.<br>Rybná 716/24<br>110 00 Praha 1 – Staré Město</address>
+				<address><strong>Sídlo firmy</strong><br>{$content['contact.company']}<br>{foreach explode("\n", $content['contact.registered_office']) as $line}{$line}{if !$iterator->last}<br>{/if}{/foreach}</address>
 			</div>
 			<div class="address-block">
 				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V7l9-5 9 5v14M7 21v-8h10v8M8 7h1m6 0h1m-8 3h1m6 0h1M11 16h2v5h-2z"/></svg>
-				<address><strong>Kancelář</strong><br>Ringhofferovo náměstí 550<br>251 68 Kamenice</address>
+				<address><strong>{$content['contact.office_name']}</strong><br>{foreach explode("\n", $content['contact.office_address']) as $line}{$line}{if !$iterator->last}<br>{/if}{/foreach}</address>
 			</div>
 		</div>
 	</section>

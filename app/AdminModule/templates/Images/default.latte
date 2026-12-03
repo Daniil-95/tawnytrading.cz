@@ -1,0 +1,23 @@
+{block content}
+<main id="main" class="admin-page">
+	<div class="admin-editor">
+		<div class="admin-heading"><div><span class="eyebrow">Média</span><h1>Fotografie</h1><p>JPG, PNG nebo WebP, nejvýše 8 MB a 20 megapixelů. Obrázky se převedou na optimalizovaný JPG ve variantách pro různé šířky obrazovek.</p></div></div>
+		<div class="admin-image-grid">
+			{foreach $images as $image}
+				<section class="admin-panel admin-image-card" aria-label="{$image['label']}">
+					<h2>{$image['label']}</h2>
+					<img src="{$basePath}/{$image['path']}"{if $image['srcset'] !== ''} srcset="{$image['srcset']}" sizes="(max-width: 700px) 100vw, 45vw"{/if} alt="Aktuální fotografie — {$image['label']}" loading="lazy">
+					<p class="admin-image-path">{$image['path']}</p>
+					<form method="post" action="{$basePath}/admin/fotografie/" enctype="multipart/form-data" class="admin-form">
+						<input type="hidden" name="csrf" value="{$csrfToken}">
+						<input type="hidden" name="slot" value="{$image['slot']}">
+						<label for="upload-{$image['slot']}">Nahradit fotografii</label>
+						<input id="upload-{$image['slot']}" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+						<button class="button button--primary" type="submit">Nahrát a optimalizovat</button>
+					</form>
+				</section>
+			{/foreach}
+		</div>
+	</div>
+</main>
+{/block}

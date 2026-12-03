@@ -20,6 +20,26 @@ abstract class BasePresenter extends Presenter
 		$this->setLayout(APP_ROOT . '/app/Common/templates/@layout.latte');
 	}
 
+	protected function beforeRender(): void
+	{
+		parent::beforeRender();
+		$content = require APP_ROOT . '/data/site-content.php';
+		$navigation = require APP_ROOT . '/data/navigation.php';
+		$isAdmin = str_starts_with($this->getName(), 'Admin:');
+
+		$this->template->content ??= $content;
+		$this->template->navigation ??= $navigation;
+		$this->template->phoneHref ??= 'tel:' . preg_replace('/[^0-9+]/', '', $content['contact.phone']);
+		$this->template->searchConsoleVerification ??= '';
+		$this->template->isAdmin ??= $isAdmin;
+		$this->template->noIndex ??= false;
+		$this->template->isAuthenticatedAdmin = !empty($this->adminSession()->userId);
+		$this->template->username ??= (string) ($this->adminSession()->username ?? '');
+		if ($this->template->isAuthenticatedAdmin) {
+			$this->template->csrfToken ??= $this->getCsrfToken();
+		}
+	}
+
 	public function formatTemplateFiles(): array
 	{
 		$presenterName = $this->getName();

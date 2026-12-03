@@ -88,6 +88,36 @@ final class ReferenceRepository
 		}
 	}
 
+	public function seedDefaults(): void
+	{
+		$connection = $this->connection();
+		$connection->beginTransaction();
+		try {
+			if ((int) $connection->query('SELECT COUNT(*) FROM `references`')->fetchColumn() === 0) {
+				$json = file_get_contents(dirname(__DIR__, 2) . '/data/references.json');
+				if ($json === false) {
+					throw new RuntimeException('Výchozí reference nelze přečíst.');
+				}
+				$titles = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+				if (!is_array($titles)) {
+					throw new RuntimeException('Výchozí reference mají neplatný formát.');
+				}
+
+				$statement = $connection->prepare('INSERT INTO `references` (title, sort_order) VALUES (:title, :sort_order)');
+				foreach (array_values($titles) as $index => $title) {
+					if (!is_string($title) || trim($title) === '') {
+						throw new RuntimeException('Výchozí reference obsahují neplatný název.');
+					}
+					$statement->execute(['title' => trim($title), 'sort_order' => $index + 1]);
+				}
+			}
+			$connection->commit();
+		} catch (\Throwable $error) {
+			$connection->rollBack();
+			throw $error;
+		}
+	}
+
 	private function connection(): PDO
 	{
 		$connection = $this->connections->getConnection();

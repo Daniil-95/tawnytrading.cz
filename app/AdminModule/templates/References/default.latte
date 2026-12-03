@@ -6,11 +6,6 @@
 			<h1>Správa referencí</h1>
 			<p>Přihlášený uživatel: <strong>{$username}</strong></p>
 		</div>
-		<form method="post" action="{$basePath}/admin/reference/">
-			<input type="hidden" name="csrf" value="{$csrfToken}">
-			<input type="hidden" name="operation" value="logout">
-			<button class="button button--outline" type="submit">Odhlásit se</button>
-		</form>
 	</div>
 
 	<section class="admin-panel" id="edit-form" aria-labelledby="form-title">

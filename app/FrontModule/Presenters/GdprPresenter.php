@@ -4,15 +4,32 @@ declare(strict_types=1);
 namespace App\FrontModule\Presenters;
 
 use App\Common\BasePresenter;
+use App\Model\LegalSectionRepository;
+use App\Model\NavigationRepository;
+use App\Model\SiteContentRepository;
 
 final class GdprPresenter extends BasePresenter
 {
+	public function __construct(
+		private readonly LegalSectionRepository $legalSections,
+		private readonly SiteContentRepository $siteContent,
+		private readonly NavigationRepository $navigation,
+	) {
+		parent::__construct();
+	}
+
 	public function renderDefault(): void
 	{
-		$this->template->pageTitle = 'Ochrana osobních údajů | TAWNY TRADING';
-		$this->template->metaDescription = 'Informace o zpracování osobních údajů společností TAWNY TRADING s.r.o.';
+		$content = $this->siteContent->all();
+		$this->template->pageTitle = $content['seo.gdpr.title'];
+		$this->template->metaDescription = $content['seo.gdpr.description'];
+		$this->template->pageHeading = $content['legal.title'];
 		$this->template->canonicalUrl = 'https://tawnytrading.cz/ochrana-osobnich-udaju/';
 		$this->template->isAdmin = false;
-		$this->template->legalSections = require APP_ROOT . '/data/legal.php';
+		$this->template->legalSections = $this->legalSections->all();
+		$this->template->navigation = $this->navigation->all(true);
+		$this->template->phoneHref = 'tel:' . preg_replace('/[^0-9+]/', '', $content['contact.phone']);
+		$this->template->content = $content;
+		$this->template->searchConsoleVerification = $content['seo.search_console_verification'];
 	}
 }
