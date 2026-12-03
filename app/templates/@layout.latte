@@ -28,18 +28,22 @@
 			</a>
 
 			{if $isAdmin}
-				<div class="admin-header-label"><span>Administrace</span><a href="{$basePath}/">Zpět na web</a></div>
+				<div class="admin-header-label"><span>Administrace</span></div>
 			{else}
 				<div class="site-navigation">
-					<button class="navigation-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+					<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="primary-navigation">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 						<span>Menu</span>
 					</button>
 					<nav id="primary-navigation" aria-label="Hlavní navigace">
 						<a href="{$basePath}/#sluzby">Služby</a>
-						<a href="{$basePath}/#reference">Reference</a>
 						<a href="{$basePath}/#o-spolecnosti">O společnosti</a>
+						<a href="{$basePath}/#reference">Reference</a>
 						<a href="{$basePath}/#kontakt">Kontakt</a>
+						<a class="admin-access" href="{$basePath}/admin/prihlaseni/" aria-label="Přihlášení do administrace" title="Přihlášení do administrace">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+							<span class="admin-access-label">Administrace</span>
+						</a>
 					</nav>
 				</div>
 				<a class="header-phone" href="tel:+420777300131" aria-label="Zavolat na číslo +420 777 300 131">

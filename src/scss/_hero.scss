@@ -7,8 +7,8 @@
 
 .hero-inner {
   position: relative;
-  width: 100%;
-  max-width: 1600px;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--content-width);
   min-height: 500px;
   margin-inline: auto;
 }
@@ -16,9 +16,9 @@
 .hero-copy {
   position: relative;
   z-index: 2;
-  width: 52%;
-  max-width: 770px;
-  padding: 56px 20px 34px clamp(32px, 4.3vw, 70px);
+  width: 48%;
+  max-width: 650px;
+  padding: 56px 20px 34px 0;
 }
 
 .hero-copy .accent-line {
@@ -88,17 +88,24 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 56%;
-  max-width: 850px;
+  display: grid;
+  width: 52%;
+  max-width: 760px;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   height: 100%;
   min-height: 500px;
 }
 
 .hero-photo {
-  position: absolute;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   margin: 0;
   background: var(--paper);
+  border-radius: 2px;
 }
 
 .hero-photo img {
@@ -108,11 +115,8 @@
 }
 
 .hero-photo--main {
-  top: 0;
-  bottom: 0;
-  left: 5%;
-  width: 72%;
-  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 100%);
+  grid-row: 1 / 3;
+  grid-column: 1;
 }
 
 .hero-photo--main img {
@@ -120,11 +124,8 @@
 }
 
 .hero-photo--equipment {
-  top: 0;
-  right: 0;
-  width: 34%;
-  height: 50%;
-  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+  grid-row: 1;
+  grid-column: 2;
 }
 
 .hero-photo--equipment img {
@@ -132,11 +133,8 @@
 }
 
 .hero-photo--room {
-  right: 0;
-  bottom: 0;
-  width: 34%;
-  height: 49%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 23% 100%);
+  grid-row: 2;
+  grid-column: 2;
 }
 
 .hero-photo--room img {
@@ -151,7 +149,7 @@
   }
 
   .hero-copy {
-    width: 53%;
+    width: 48%;
     padding-top: 54px;
   }
 
@@ -183,7 +181,7 @@
   .hero-copy {
     width: 100%;
     max-width: 740px;
-    padding: 46px var(--gutter) 28px;
+    padding: 46px 0 28px;
   }
 
   .hero h1 {
@@ -197,16 +195,23 @@
     max-width: none;
     height: clamp(300px, 58vw, 460px);
     min-height: 300px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 
   .hero-photo--main {
-    left: 0;
-    width: 72%;
+    grid-row: 1;
+    grid-column: 1 / 3;
   }
 
-  .hero-photo--equipment,
+  .hero-photo--equipment {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
   .hero-photo--room {
-    width: 34%;
+    grid-row: 2;
+    grid-column: 2;
   }
 }
 

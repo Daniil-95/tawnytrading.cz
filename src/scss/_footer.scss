@@ -1,5 +1,5 @@
 .site-footer {
-  padding: 24px max(30px, calc((100vw - var(--content-width)) / 2)) 18px;
+  padding: 24px max(var(--gutter), calc((100vw - var(--content-width)) / 2)) 18px;
   color: var(--white);
   background: var(--navy-deep);
 }
@@ -102,7 +102,7 @@
   color: var(--orange);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .footer-main {
     flex-wrap: wrap;
   }
@@ -121,7 +121,7 @@
 
 @media (max-width: 520px) {
   .site-footer {
-    padding-inline: 20px;
+    padding-inline: var(--gutter);
   }
 
   .footer-main {
@@ -131,10 +131,6 @@
   .company-details {
     flex-direction: column;
     gap: 7px;
-  }
-
-  .footer-gdpr {
-    margin-left: 0;
   }
 
   .cookie-note {

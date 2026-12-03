@@ -11,6 +11,16 @@ document.addEventListener('click', (event) => {
 		navigationToggle.setAttribute('aria-expanded', String(isOpen));
 	}
 
+	const passwordToggle = event.target.closest('.password-toggle');
+	if (passwordToggle) {
+		const passwordInput = document.getElementById(passwordToggle.getAttribute('aria-controls'));
+		const isVisible = passwordInput.type === 'password';
+		passwordInput.type = isVisible ? 'text' : 'password';
+		passwordToggle.classList.toggle('is-visible', isVisible);
+		passwordToggle.setAttribute('aria-pressed', String(isVisible));
+		passwordToggle.setAttribute('aria-label', isVisible ? 'Skrýt heslo' : 'Zobrazit heslo');
+	}
+
 	const navigationLink = event.target.closest('.site-navigation nav a');
 	if (navigationLink) {
 		closeNavigation();

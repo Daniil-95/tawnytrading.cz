@@ -18,6 +18,19 @@
   padding: 34px;
 }
 
+.login-return {
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto 14px;
+}
+
+.login-return .button {
+  min-height: 42px;
+  gap: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+}
+
 .login-panel .accent-line {
   margin-bottom: 18px;
 }
@@ -70,6 +83,52 @@
 
 .admin-form input:focus {
   border-color: var(--navy);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 52px;
+}
+
+.admin-form .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+}
+
+.password-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.password-toggle-hidden {
+  display: none;
+}
+
+.password-toggle.is-visible .password-toggle-hidden {
+  display: block;
+}
+
+.password-toggle.is-visible > svg:first-child {
+  display: none;
 }
 
 .admin-form button[type="submit"] {
