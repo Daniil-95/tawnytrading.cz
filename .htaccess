@@ -1,0 +1,9 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule (^|/)\. - [F,L]
+	RewriteRule ^(?:app|bin|config|data|database|scripts|source-assets|src|temp|vendor)(?:/|$) - [F,L,NC]
+	RewriteRule ^www(?:/|$) - [L]
+	RewriteRule ^ - [F,L]
+</IfModule>

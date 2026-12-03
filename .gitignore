@@ -1,6 +1,8 @@
 /vendor/
 /temp/
-/config/local.neon
+/log/
+/app/config/*local*.neon
+/app/config/*secret*.neon
 /source-assets/
 
 # Environment secrets and private keys
@@ -11,6 +13,7 @@
 *.key
 *.p12
 *.pfx
+*.log
 
 # Database exports and local backups
 *.sql
@@ -19,3 +22,9 @@
 *.sql.gz
 *.dump
 *.bak
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

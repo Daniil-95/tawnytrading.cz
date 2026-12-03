@@ -1,0 +1,7 @@
+# Copy this file to app/config/local.neon and enter the database credentials
+# supplied by the hosting provider. Keep local.neon outside www/.
+parameters:
+	database:
+		dsn: "mysql:host=localhost;dbname=YOUR_DATABASE;charset=utf8mb4"
+		user: "YOUR_DATABASE_USER"
+		password: "YOUR_DATABASE_PASSWORD"

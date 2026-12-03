@@ -1,0 +1,16 @@
+parameters:
+	database:
+		dsn: ''
+		user: 'root'
+		password: ''
+
+application:
+	mapping:
+		Front: App\FrontModule\Presenters\*Presenter
+		Admin: App\AdminModule\Presenters\*Presenter
+
+services:
+	router: App\Common\RouterFactory::createRouter
+	databaseConnectionFactory: App\Model\DatabaseConnectionFactory(%database.dsn%, %database.user%, %database.password%)
+	referenceRepository: App\Model\ReferenceRepository
+	adminAuthenticator: App\Security\AdminAuthenticator

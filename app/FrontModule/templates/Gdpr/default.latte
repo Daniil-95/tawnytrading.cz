@@ -1,0 +1,17 @@
+{block content}
+<main id="main" class="legal-page">
+	<div class="legal-wrap">
+		<a class="back-link" href="{$basePath}/">← Zpět na hlavní stránku</a>
+		<h1>Ochrana osobních údajů</h1>
+		<div class="legal-content">
+			{foreach $legalSections as $section}
+				<section>
+					{if $section['heading'] !== null}<h2>{$section['heading']}</h2>{/if}
+					{foreach $section['paragraphs'] as $paragraph}<p>{$paragraph}</p>{/foreach}
+					{ifset $section['list']}<ul>{foreach $section['list'] as $item}<li>{$item}</li>{/foreach}</ul>{/ifset}
+				</section>
+			{/foreach}
+		</div>
+	</div>
+</main>
+{/block}
