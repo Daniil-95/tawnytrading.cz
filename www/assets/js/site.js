@@ -4,14 +4,35 @@ document.addEventListener('click', (event) => {
 		event.preventDefault();
 	}
 
+	const navigationToggle = event.target.closest('.navigation-toggle');
+	if (navigationToggle) {
+		const navigation = navigationToggle.closest('.site-navigation');
+		const isOpen = navigation.classList.toggle('is-open');
+		navigationToggle.setAttribute('aria-expanded', String(isOpen));
+	}
+
 	const navigationLink = event.target.closest('.site-navigation nav a');
 	if (navigationLink) {
-		document.querySelector('.site-navigation')?.removeAttribute('open');
+		closeNavigation();
 	}
 });
 
 document.addEventListener('keydown', (event) => {
 	if (event.key === 'Escape') {
-		document.querySelector('.site-navigation[open]')?.removeAttribute('open');
+		closeNavigation(true);
 	}
 });
+
+function closeNavigation(returnFocus = false) {
+	const navigation = document.querySelector('.site-navigation.is-open');
+	if (!navigation) {
+		return;
+	}
+
+	navigation.classList.remove('is-open');
+	const toggle = navigation.querySelector('.navigation-toggle');
+	toggle.setAttribute('aria-expanded', 'false');
+	if (returnFocus) {
+		toggle.focus();
+	}
+}

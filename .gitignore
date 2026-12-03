@@ -2,3 +2,20 @@
 /temp/
 /config/local.neon
 /source-assets/
+
+# Environment secrets and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Database exports and local backups
+*.sql
+!database/schema.sql
+!database/seed.sql
+*.sql.gz
+*.dump
+*.bak

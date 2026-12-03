@@ -49,7 +49,7 @@
   margin-left: auto;
 }
 
-.site-navigation summary {
+.navigation-toggle {
   display: none;
 }
 
@@ -139,24 +139,21 @@
     margin-left: 0;
   }
 
-  .site-navigation summary {
+  .navigation-toggle {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
     gap: 7px;
     padding: 8px;
     color: var(--navy);
+    border: 0;
+    background: transparent;
     cursor: pointer;
     font-size: 13px;
     font-weight: 650;
-    list-style: none;
   }
 
-  .site-navigation summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .site-navigation summary svg {
+  .navigation-toggle svg {
     width: 23px;
     height: 23px;
     fill: none;
@@ -180,7 +177,7 @@
     box-shadow: 0 14px 30px rgba(16, 42, 76, 0.12);
   }
 
-  .site-navigation[open] nav {
+  .site-navigation.is-open nav {
     display: flex;
   }
 

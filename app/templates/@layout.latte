@@ -30,18 +30,18 @@
 			{if $isAdmin}
 				<div class="admin-header-label"><span>Administrace</span><a href="{$basePath}/">Zpět na web</a></div>
 			{else}
-				<details class="site-navigation">
-					<summary aria-label="Otevřít navigaci">
+				<div class="site-navigation">
+					<button class="navigation-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
 						<span>Menu</span>
-					</summary>
-					<nav aria-label="Hlavní navigace">
+					</button>
+					<nav id="primary-navigation" aria-label="Hlavní navigace">
 						<a href="{$basePath}/#sluzby">Služby</a>
 						<a href="{$basePath}/#reference">Reference</a>
 						<a href="{$basePath}/#o-spolecnosti">O společnosti</a>
 						<a href="{$basePath}/#kontakt">Kontakt</a>
 					</nav>
-				</details>
+				</div>
 				<a class="header-phone" href="tel:+420777300131" aria-label="Zavolat na číslo +420 777 300 131">
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg>
 					<span class="header-phone-number">+420 777 300 131</span>
