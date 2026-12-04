@@ -5,6 +5,10 @@ namespace App\AdminModule\Presenters;
 
 use App\Common\BasePresenter;
 use App\Model\AdminUserRepository;
+use App\Model\LegalSectionRepository;
+use App\Model\NavigationRepository;
+use App\Model\ReferenceRepository;
+use App\Model\SiteContentRepository;
 use App\Security\AdminSetupToken;
 
 final class SetupPresenter extends BasePresenter
@@ -12,6 +16,10 @@ final class SetupPresenter extends BasePresenter
 	public function __construct(
 		private readonly AdminUserRepository $users,
 		private readonly AdminSetupToken $setupToken,
+		private readonly SiteContentRepository $siteContent,
+		private readonly NavigationRepository $navigation,
+		private readonly LegalSectionRepository $legalSections,
+		private readonly ReferenceRepository $references,
 	) {
 		parent::__construct();
 	}
@@ -63,6 +71,11 @@ final class SetupPresenter extends BasePresenter
 			$this->flashMessage('Zadejte platné uživatelské jméno a heslo v požadované délce.', 'error');
 			return;
 		}
+
+		$this->siteContent->seedDefaults();
+		$this->navigation->seedDefaults();
+		$this->legalSections->seedDefaults();
+		$this->references->seedDefaults();
 
 		if (!$this->users->createFirst($username, $password)) {
 			$this->error('Tato stránka již není dostupná.', 404);
