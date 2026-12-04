@@ -8,8 +8,24 @@ document.addEventListener('click', (event) => {
 	if (navigationToggle) {
 		const navigation = navigationToggle.closest('.site-navigation');
 		const isOpen = navigation.classList.toggle('is-open');
+		navigationToggle.classList.toggle('is-open', isOpen);
+		navigation.querySelector('nav').inert = !isOpen;
 		navigationToggle.setAttribute('aria-expanded', String(isOpen));
 		navigationToggle.setAttribute('aria-label', isOpen ? 'Zavřít navigaci' : 'Otevřít navigaci');
+		document.body.classList.toggle('site-navigation-open', isOpen);
+		setPublicPageInert(isOpen);
+		if (isOpen) {
+			const firstLink = navigation.querySelector('nav a');
+			if (firstLink) {
+				firstLink.focus();
+			}
+		} else {
+			navigationToggle.focus();
+		}
+	}
+
+	if (event.target.closest('.site-navigation-backdrop')) {
+		closeNavigation(true);
 	}
 
 	if (event.target.closest('.admin-sidebar-toggle')) {
@@ -49,23 +65,41 @@ document.addEventListener('keydown', (event) => {
 	if (event.key === 'Tab') {
 		const sidebar = document.querySelector('.admin-sidebar.is-open');
 		const toggle = document.querySelector('.admin-sidebar-toggle');
-		if (!sidebar || !toggle) {
-			return;
+		if (sidebar && toggle) {
+			trapFocus(event, [toggle, ...sidebar.querySelectorAll('a[href], button:not([disabled])')]);
 		}
 
-		const focusable = [toggle, ...sidebar.querySelectorAll('a[href], button:not([disabled])')];
-		const currentIndex = focusable.indexOf(document.activeElement);
-		const target = event.shiftKey ? focusable[focusable.length - 1] : focusable[0];
-		if (
-			currentIndex === -1
-			|| (event.shiftKey && currentIndex === 0)
-			|| (!event.shiftKey && currentIndex === focusable.length - 1)
-		) {
-			event.preventDefault();
-			target.focus();
+		const navigation = document.querySelector('.site-navigation.is-open');
+		const navigationToggle = navigation && navigation.querySelector('.navigation-toggle');
+		if (navigation && navigationToggle) {
+			trapFocus(event, [navigationToggle, ...navigation.querySelectorAll('nav a[href], nav button:not([disabled])')]);
 		}
 	}
 });
+
+function trapFocus(event, focusable) {
+	if (focusable.length === 0) {
+		return;
+	}
+
+	const currentIndex = focusable.indexOf(document.activeElement);
+	if (
+		currentIndex === -1
+		|| (event.shiftKey && currentIndex === 0)
+		|| (!event.shiftKey && currentIndex === focusable.length - 1)
+	) {
+		event.preventDefault();
+		const target = event.shiftKey ? focusable[focusable.length - 1] : focusable[0];
+		target.focus();
+	}
+}
+
+function setPublicPageInert(isInert) {
+	document.querySelectorAll('.skip-link, .site-header .brand, .site-header .header-phone, main#main, .site-footer')
+		.forEach((element) => {
+			element.inert = isInert;
+		});
+}
 
 function toggleAdminSidebar() {
 	const sidebar = document.querySelector('.admin-sidebar');
@@ -76,6 +110,7 @@ function toggleAdminSidebar() {
 	}
 
 	const isOpen = sidebar.classList.toggle('is-open');
+	sidebar.inert = !isOpen;
 	backdrop.classList.toggle('is-visible', isOpen);
 	document.body.classList.toggle('admin-sidebar-open', isOpen);
 	const adminMain = document.querySelector('.admin-main');
@@ -102,6 +137,7 @@ function closeAdminSidebar(returnFocus = false) {
 	}
 
 	sidebar.classList.remove('is-open');
+	sidebar.inert = window.matchMedia('(max-width: 900px)').matches;
 	const backdrop = document.querySelector('.admin-sidebar-backdrop');
 	if (backdrop) {
 		backdrop.classList.remove('is-visible');
@@ -130,8 +166,12 @@ function closeNavigation(returnFocus = false) {
 
 	navigation.classList.remove('is-open');
 	const toggle = navigation.querySelector('.navigation-toggle');
+	navigation.querySelector('nav').inert = window.matchMedia('(max-width: 900px)').matches;
+	toggle.classList.remove('is-open');
 	toggle.setAttribute('aria-expanded', 'false');
 	toggle.setAttribute('aria-label', 'Otevřít navigaci');
+	document.body.classList.remove('site-navigation-open');
+	setPublicPageInert(false);
 	if (returnFocus) {
 		toggle.focus();
 	}
@@ -183,3 +223,17 @@ function updateAdminSidebarCurrentLink() {
 
 updateAdminSidebarCurrentLink();
 window.addEventListener('hashchange', updateAdminSidebarCurrentLink);
+window.addEventListener('resize', () => {
+	if (window.matchMedia('(min-width: 901px)').matches) {
+		closeNavigation();
+		const publicNavigation = document.querySelector('.site-navigation nav');
+		if (publicNavigation) {
+			publicNavigation.inert = false;
+		}
+		closeAdminSidebar();
+		const adminSidebar = document.querySelector('.admin-sidebar');
+		if (adminSidebar) {
+			adminSidebar.inert = false;
+		}
+	}
+});

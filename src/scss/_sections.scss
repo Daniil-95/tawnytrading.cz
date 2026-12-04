@@ -50,6 +50,13 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2.2;
+  transition: transform 220ms ease;
+}
+
+@media (hover: hover) {
+  .service-item:hover .service-icon {
+    transform: rotate(-4deg) scale(1.08);
+  }
 }
 
 .service-item h3 {
