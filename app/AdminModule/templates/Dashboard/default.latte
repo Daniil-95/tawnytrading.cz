@@ -4,19 +4,55 @@
 		<div class="admin-heading">
 			<div>
 				<span class="eyebrow">Administrace</span>
-				<h1>Přehled</h1>
+				<h1>Rychlý přístup</h1>
 				<p>Vyberte část webu, kterou chcete upravit.</p>
 			</div>
 		</div>
-		<div class="admin-card-grid">
-			<a class="admin-card" href="{$basePath}/admin/obsah/"><strong>Obsah a kontakty</strong><span>Texty hlavní stránky, služby a kontaktní údaje</span></a>
-			<a class="admin-card" href="{$basePath}/admin/navigace/"><strong>Navigace</strong><span>Popisky, cíle a pořadí odkazů</span></a>
-			<a class="admin-card" href="{$basePath}/admin/reference/"><strong>Reference</strong><span>Přidávání, úprava a řazení referencí</span></a>
-			<a class="admin-card" href="{$basePath}/admin/fotografie/"><strong>Fotografie</strong><span>Nahrání optimalizovaných obrázků</span></a>
-			<a class="admin-card" href="{$basePath}/admin/gdpr/"><strong>Ochrana osobních údajů</strong><span>Úprava sekcí stránky GDPR</span></a>
-			<a class="admin-card" href="{$basePath}/admin/seo/"><strong>SEO</strong><span>Metadata a Google Search Console</span></a>
-			<a class="admin-card" href="{$basePath}/admin/uzivatele/"><strong>Administrátoři</strong><span>Správa účtů se stejnými právy</span></a>
-		</div>
+		<section class="admin-dashboard-section" aria-labelledby="admin-content-title">
+			<h2 id="admin-content-title">Obsah hlavní stránky</h2>
+			<div class="admin-card-grid">
+				<a class="admin-card" href="{$basePath}/admin/obsah/?section=hero">
+					<strong>Texty hlavní stránky</strong>
+					<span>Úvod, služby, společnost, kontakty i patička — každou část upravíte samostatně.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+				<a class="admin-card" href="{$basePath}/admin/reference/">
+					<strong>Reference</strong>
+					<span>Nadpis sekce a seznam referencí na hlavní stránce.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+				<a class="admin-card" href="{$basePath}/admin/fotografie/">
+					<strong>Fotografie</strong>
+					<span>Nahrání optimalizovaných obrázků.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+			</div>
+		</section>
+		<section class="admin-dashboard-section" aria-labelledby="admin-settings-title">
+			<h2 id="admin-settings-title">Nastavení webu</h2>
+			<div class="admin-card-grid">
+				<a class="admin-card" href="{$basePath}/admin/navigace/">
+					<strong>Navigace webu</strong>
+					<span>Upravte popisky a pořadí odkazů v horním menu.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+				<a class="admin-card" href="{$basePath}/admin/gdpr/">
+					<strong>Ochrana osobních údajů</strong>
+					<span>Nadpis a text právní stránky GDPR.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+				<a class="admin-card" href="{$basePath}/admin/seo/">
+					<strong>SEO</strong>
+					<span>Metadata a Google Search Console.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+				<a class="admin-card" href="{$basePath}/admin/uzivatele/">
+					<strong>Administrátoři</strong>
+					<span>Správa účtů se stejnými právy.</span>
+					<span class="admin-card-action">Otevřít sekci</span>
+				</a>
+			</div>
+		</section>
 	</div>
 </main>
 {/block}

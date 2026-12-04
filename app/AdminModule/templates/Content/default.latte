@@ -2,30 +2,44 @@
 <main id="main" class="admin-page">
 	<div class="admin-editor">
 		<div class="admin-heading">
-			<div><span class="eyebrow">Obsah webu</span><h1>Texty a kontakty</h1><p>Změny se zobrazí na veřejné stránce po uložení.</p></div>
+			<div>
+				<span class="eyebrow">Obsah webu</span>
+				{foreach $groups as $section}
+					<h1>{$section['title']}</h1>
+					<p>{$section['description']}</p>
+				{/foreach}
+			</div>
 		</div>
-		<form method="post" action="{$basePath}/admin/obsah/" class="admin-form admin-editor-form">
-			<input type="hidden" name="csrf" value="{$csrfToken}">
-			<input type="hidden" name="operation" value="save">
-			{foreach $groups as $group}
-				<section class="admin-panel" aria-label="{$group['title']}">
-					<h2>{$group['title']}</h2>
-					<div class="admin-field-grid">
-						{foreach $group['fields'] as $field}
-							<div class="admin-field">
-								<label for="field-{$field['key']}">{$field['label']}</label>
-								{if $field['rows'] > 1}
-									<textarea id="field-{$field['key']}" name="content[{$field['key']}]" rows="{$field['rows']}" maxlength="10000" required>{$values[$field['key']]}</textarea>
-								{else}
-									<input id="field-{$field['key']}" name="content[{$field['key']}]" type="text" maxlength="10000" required value="{$values[$field['key']]}">
-								{/if}
+		{foreach $groups as $sectionId => $section}
+			<div class="admin-content-section">
+				{foreach $section['forms'] as $formId => $form}
+					<section class="admin-panel admin-content-form-panel" aria-labelledby="content-form-{$formId}-title">
+						<h3 id="content-form-{$formId}-title">{$form['title']}</h3>
+						<form method="post" action="{$sectionUrl}" class="admin-form admin-content-form">
+							<input type="hidden" name="csrf" value="{$csrfToken}">
+							<input type="hidden" name="operation" value="save">
+							<input type="hidden" name="section" value="{$sectionId}">
+							<input type="hidden" name="form" value="{$formId}">
+							<div class="admin-field-grid">
+								{foreach $form['fields'] as $field}
+									<div class="admin-field{if $field['rows'] > 1} admin-field--wide{/if}">
+										<label for="field-{$field['key']}">{$field['label']}</label>
+										{if $field['rows'] > 1}
+											<textarea id="field-{$field['key']}" name="content[{$field['key']}]" rows="{$field['rows']}" maxlength="10000" required>{$values[$field['key']]}</textarea>
+										{else}
+											<input id="field-{$field['key']}" name="content[{$field['key']}]" type="text" maxlength="10000" required value="{$values[$field['key']]}">
+										{/if}
+									</div>
+								{/foreach}
 							</div>
-						{/foreach}
-					</div>
-				</section>
-			{/foreach}
-			<button class="button button--primary" type="submit">Uložit obsah</button>
-		</form>
+							<div class="form-actions">
+								<button class="button button--primary" type="submit">Uložit změny</button>
+							</div>
+						</form>
+					</section>
+				{/foreach}
+			</div>
+		{/foreach}
 	</div>
 </main>
 {/block}

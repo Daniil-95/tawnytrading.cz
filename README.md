@@ -47,7 +47,7 @@ php -S 127.0.0.1:8000 -t www
 1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`. Tento soubor je ignorován Gitem; do repozitáře patří pouze vzor `local.neon.example`.
 2. Do prázdné databáze importujte `database/schema.sql`, poté jednou `database/seed.sql`. Seed obsahuje pouze 190 referencí; opakovaný import vytvoří jejich duplicity.
 3. Spusťte `php bin\initialize-site.php`. Tento příkaz doplní výchozí texty, navigaci, sekce GDPR a připraví varianty fotografií. Nepřepisuje uložené texty; navigaci a GDPR vloží, pokud jsou jejich tabulky prázdné. Již vložené reference nepřidává znovu.
-4. Pro lokální vývoj vytvořte první účet v důvěryhodném terminálu pomocí `bin\create-first-admin.php` a dočasných proměnných `TAWNY_ADMIN_USERNAME` a `TAWNY_ADMIN_PASSWORD` (12 až 72 bajtů). Na hostingu bez přístupu k příkazové řádce použijte jednorázovou webovou stránku popsanou níže.
+4. Pro lokální WAMP spusťte v PowerShellu `.\bin\create-first-admin-local.ps1`; heslo zadáte skrytě a skript sám vybere PHP s `pdo_mysql`. Na hostingu bez přístupu k příkazové řádce použijte jednorázovou webovou stránku popsanou níže.
 5. Přihlaste se na `/admin/prihlaseni/`. Další administrátory lze vytvořit po přihlášení v sekci Administrátoři.
 
 ### Změny schématu databáze

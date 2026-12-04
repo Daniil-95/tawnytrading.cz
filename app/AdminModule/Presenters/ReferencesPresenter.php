@@ -4,11 +4,14 @@ declare(strict_types=1);
 namespace App\AdminModule\Presenters;
 
 use App\Model\ReferenceRepository;
+use App\Model\SiteContentRepository;
 
 final class ReferencesPresenter extends AuthenticatedPresenter
 {
-	public function __construct(private readonly ReferenceRepository $references)
-	{
+	public function __construct(
+		private readonly ReferenceRepository $references,
+		private readonly SiteContentRepository $content,
+	) {
 		parent::__construct();
 	}
 
@@ -34,6 +37,7 @@ final class ReferencesPresenter extends AuthenticatedPresenter
 		$this->template->csrfToken = $this->getCsrfToken();
 		$this->template->references = $allReferences;
 		$this->template->editingReference = $editing;
+		$this->template->referenceHeading = $this->content->all()['home.references.title'];
 	}
 
 	private function processPost(): void
@@ -42,6 +46,18 @@ final class ReferencesPresenter extends AuthenticatedPresenter
 		$this->requireValidCsrf($post['csrf'] ?? null);
 		$operation = $post['operation'] ?? null;
 		$id = filter_var($post['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+		if ($operation === 'save-heading') {
+			$heading = $this->validateTitle($post['heading'] ?? null);
+			if ($heading === null) {
+				$this->flashMessage('Nadpis musí obsahovat 1 až 255 znaků.', 'error');
+				$this->redirect(':Admin:References:default');
+			}
+
+			$this->content->saveMany(['home.references.title' => $heading]);
+			$this->flashMessage('Nadpis sekce referencí byl uložen.', 'success');
+			$this->redirect(':Admin:References:default');
+		}
 
 		if ($operation === 'add' || $operation === 'edit') {
 			$title = $this->validateTitle($post['title'] ?? null);

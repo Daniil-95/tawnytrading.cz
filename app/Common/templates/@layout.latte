@@ -21,87 +21,111 @@
 </head>
 <body>
 	<a class="skip-link" href="#main">Přejít na obsah</a>
-	<header class="site-header">
-		<div class="header-inner">
-			<a class="brand" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
-				<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
-				<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
-			</a>
+	{if $isAdmin && $isAuthenticatedAdmin}
+		<button class="admin-sidebar-toggle" type="button" aria-label="Otevřít navigaci administrace" aria-expanded="false" aria-controls="admin-sidebar">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+			<span>Administrace</span>
+		</button>
+		<button class="admin-sidebar-backdrop" type="button" aria-label="Zavřít navigaci administrace" tabindex="-1"></button>
+		<div class="admin-shell">
+			<aside class="admin-sidebar" id="admin-sidebar" aria-label="Navigace administrace">
+				<a class="admin-sidebar-brand" href="{$basePath}/admin/" aria-label="TAWNY TRADING — přehled administrace">
+					<span class="admin-sidebar-brand__name">TAWNY TRADING</span>
+					<span class="admin-sidebar-brand__sub">Administrace</span>
+				</a>
+				<nav class="admin-sidebar-nav">
+					<span class="admin-sidebar-section">Obsah webu</span>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Dashboard'} is-active{/if}" href="{$basePath}/admin/">Přehled</a>
+					<a class="admin-sidebar-link" href="{$basePath}/admin/obsah/?section=hero">Úvod</a>
+					<a class="admin-sidebar-link" href="{$basePath}/admin/obsah/?section=services">Naše služby</a>
+					<a class="admin-sidebar-link" href="{$basePath}/admin/obsah/?section=about">O společnosti</a>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:References'} is-active{/if}" href="{$basePath}/admin/reference/">Reference</a>
+					<a class="admin-sidebar-link" href="{$basePath}/admin/obsah/?section=contact">Kontakt</a>
+					<a class="admin-sidebar-link" href="{$basePath}/admin/obsah/?section=footer">Patička</a>
 
-			{if $isAdmin}
-				{if $isAuthenticatedAdmin}
-					<div class="site-navigation admin-site-navigation">
-						<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci administrace" aria-expanded="false" aria-controls="admin-navigation">
+					<span class="admin-sidebar-section">Média</span>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Images'} is-active{/if}" href="{$basePath}/admin/fotografie/">Fotografie</a>
+
+					<span class="admin-sidebar-section">Nastavení</span>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Navigation'} is-active{/if}" href="{$basePath}/admin/navigace/">Navigace webu</a>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Seo'} is-active{/if}" href="{$basePath}/admin/seo/">SEO</a>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Gdpr'} is-active{/if}" href="{$basePath}/admin/gdpr/">GDPR</a>
+					<a class="admin-sidebar-link{if $presenter->getName() === 'Admin:Users'} is-active{/if}" href="{$basePath}/admin/uzivatele/">Administrátoři</a>
+				</nav>
+				<div class="admin-sidebar-footer">
+					<span class="admin-sidebar-user">{$username}</span>
+					<a class="admin-sidebar-link" href="{$basePath}/" target="_blank" rel="noopener noreferrer">Otevřít web</a>
+					<form method="post" action="{$basePath}/admin/">
+						<input type="hidden" name="csrf" value="{$csrfToken}">
+						<input type="hidden" name="operation" value="logout">
+						<button class="admin-sidebar-link" type="submit">Odhlásit se</button>
+					</form>
+				</div>
+			</aside>
+			<div class="admin-main">
+				{foreach $flashes as $flash}
+					<div class="flash-message flash-message--{$flash->type}" role="status">{$flash->message}</div>
+				{/foreach}
+				{include content}
+			</div>
+		</div>
+	{else}
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
+					<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
+					<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
+				</a>
+
+				{if $isAdmin}
+					<div class="admin-header-label"><a href="{$basePath}/">← Zpět na web</a></div>
+				{else}
+					<div class="site-navigation">
+						<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="primary-navigation">
 							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-							<span>Administrace</span>
+							<span>Menu</span>
 						</button>
-						<nav id="admin-navigation" aria-label="Navigace administrace">
-							<a href="{$basePath}/admin/">Přehled</a>
-							<a href="{$basePath}/admin/obsah/">Obsah a kontakty</a>
-							<a href="{$basePath}/admin/navigace/">Navigace</a>
-							<a href="{$basePath}/admin/reference/">Reference</a>
-							<a href="{$basePath}/admin/fotografie/">Fotografie</a>
-							<a href="{$basePath}/admin/gdpr/">GDPR</a>
-							<a href="{$basePath}/admin/seo/">SEO</a>
-							<a href="{$basePath}/admin/uzivatele/">Uživatelé</a>
-							<a href="{$basePath}/">Zobrazit web</a>
-							<form method="post" action="{$basePath}/admin/">
-								<input type="hidden" name="csrf" value="{$csrfToken}">
-								<input type="hidden" name="operation" value="logout">
-								<button type="submit">Odhlásit se</button>
-							</form>
+						<nav id="primary-navigation" aria-label="Hlavní navigace">
+							<a n:foreach="$navigation as $item" href="{$basePath}/{$item['target']}">{$item['label']}</a>
+							<a class="admin-access" href="{$basePath}/admin/prihlaseni/" aria-label="Přihlášení do administrace" title="Přihlášení do administrace">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+								<span class="admin-access-label">Administrace</span>
+							</a>
 						</nav>
 					</div>
-					<span class="admin-user-label">{$username}</span>
-				{else}
-					<div class="admin-header-label"><a href="{$basePath}/">← Zpět na web</a></div>
+					<a class="header-phone" href="{$phoneHref}" aria-label="Zavolat na číslo {$content['contact.phone']}">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg>
+						<span class="header-phone-number">{$content['contact.phone']}</span>
+					</a>
 				{/if}
-			{else}
-				<div class="site-navigation">
-					<button class="navigation-toggle" type="button" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="primary-navigation">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-						<span>Menu</span>
-					</button>
-					<nav id="primary-navigation" aria-label="Hlavní navigace">
-						<a n:foreach="$navigation as $item" href="{$basePath}/{$item['target']}">{$item['label']}</a>
-						<a class="admin-access" href="{$basePath}/admin/prihlaseni/" aria-label="Přihlášení do administrace" title="Přihlášení do administrace">
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
-							<span class="admin-access-label">Administrace</span>
-						</a>
-					</nav>
-				</div>
-				<a class="header-phone" href="{$phoneHref}" aria-label="Zavolat na číslo {$content['contact.phone']}">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3l2 4.5-2.1 1.7a15 15 0 0 0 6 6l1.7-2.1 4.5 2-.5 2.4a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 6a2 2 0 0 1 1.7-2.5Z"/></svg>
-					<span class="header-phone-number">{$content['contact.phone']}</span>
+			</div>
+		</header>
+
+		{if $isAdmin}
+			{foreach $flashes as $flash}
+				<div class="flash-message flash-message--{$flash->type}" role="status">{$flash->message}</div>
+			{/foreach}
+		{/if}
+
+		{include content}
+
+		<footer class="site-footer">
+			<div class="footer-main">
+				<a class="brand brand--footer" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
+					<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
+					<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
 				</a>
-			{/if}
-		</div>
-	</header>
-
-	{if $isAdmin}
-		{foreach $flashes as $flash}
-			<div class="flash-message flash-message--{$flash->type}" role="status">{$flash->message}</div>
-		{/foreach}
+				{if !$isAdmin}
+					<div class="company-details">
+						<span>IČ: {$content['company.ico']}</span>
+						<span>DIČ: {$content['company.dic']}</span>
+						<span>{$content['company.registry']}</span>
+					</div>
+					<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
+				{/if}
+			</div>
+			{if !$isAdmin}<p class="cookie-note">{$content['footer.cookie_note']}</p>{/if}
+		</footer>
 	{/if}
-
-	{include content}
-
-	<footer class="site-footer">
-		<div class="footer-main">
-			<a class="brand brand--footer" href="{$basePath}/" aria-label="TAWNY TRADING s.r.o. – úvodní stránka">
-				<img src="{$basePath}/assets/images/logo-mark.svg" width="48" height="32" alt="">
-				<span class="brand-name">TAWNY TRADING <span>s.r.o.</span></span>
-			</a>
-			{if !$isAdmin}
-				<div class="company-details">
-					<span>IČ: {$content['company.ico']}</span>
-					<span>DIČ: {$content['company.dic']}</span>
-					<span>{$content['company.registry']}</span>
-				</div>
-				<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
-			{/if}
-		</div>
-		{if !$isAdmin}<p class="cookie-note">{$content['footer.cookie_note']}</p>{/if}
-	</footer>
 </body>
 </html>

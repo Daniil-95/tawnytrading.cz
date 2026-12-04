@@ -1,7 +1,19 @@
 {block content}
 <main id="main" class="admin-page">
 	<div class="admin-editor">
-		<div class="admin-heading"><div><span class="eyebrow">Právní informace</span><h1>Ochrana osobních údajů</h1><p>Text se na veřejné stránce zobrazuje bezpečně jako prostý text.</p></div></div>
+		<div class="admin-heading"><div><span class="eyebrow">Právní informace</span><h1>Ochrana osobních údajů</h1><p>Upravte nadpis stránky a její textové části.</p></div></div>
+		<section class="admin-panel" aria-labelledby="gdpr-title-form">
+			<h2 id="gdpr-title-form">Nadpis stránky</h2>
+			<form method="post" action="{$basePath}/admin/gdpr/" class="admin-form">
+				<input type="hidden" name="csrf" value="{$csrfToken}">
+				<input type="hidden" name="operation" value="save-title">
+				<div class="admin-field">
+					<label for="gdpr-page-title">Nadpis stránky GDPR</label>
+					<input id="gdpr-page-title" name="title" type="text" maxlength="255" required value="{$pageHeading}">
+				</div>
+				<button class="button button--primary" type="submit">Uložit nadpis</button>
+			</form>
+		</section>
 		<section class="admin-panel" aria-labelledby="gdpr-form-title">
 			<h2 id="gdpr-form-title">{if $editing}Upravit sekci{else}Přidat sekci{/if}</h2>
 			<form method="post" action="{$basePath}/admin/gdpr/" class="admin-form">

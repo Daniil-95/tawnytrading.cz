@@ -4,9 +4,23 @@
 		<div>
 			<span class="eyebrow">Administrace</span>
 			<h1>Správa referencí</h1>
-			<p>Přihlášený uživatel: <strong>{$username}</strong></p>
+			<p>Upravte nadpis sekce nebo spravujte reference zobrazené na hlavní stránce.</p>
 		</div>
 	</div>
+
+	<section class="admin-panel" aria-labelledby="reference-heading-title">
+	<h2 id="reference-heading-title">Nadpis na hlavní stránce</h2>
+	<p class="admin-content-form-help">Tento text se zobrazí nad seznamem referencí.</p>
+	<form method="post" action="{$basePath}/admin/reference/" class="admin-form">
+		<input type="hidden" name="csrf" value="{$csrfToken}">
+		<input type="hidden" name="operation" value="save-heading">
+		<div class="admin-field">
+			<label for="reference-heading">Nadpis sekce</label>
+			<input id="reference-heading" name="heading" type="text" maxlength="255" required value="{$referenceHeading}">
+		</div>
+		<button class="button button--primary" type="submit">Uložit nadpis</button>
+	</form>
+	</section>
 
 	<section class="admin-panel" id="edit-form" aria-labelledby="form-title">
 		<h2 id="form-title">{if $editingReference}Upravit referenci{else}Přidat referenci{/if}</h2>
