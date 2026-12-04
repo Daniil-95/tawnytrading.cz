@@ -2,6 +2,7 @@
 /temp/
 /log/
 /app/config/*local*.neon
+/app/config/production.neon
 /app/config/*secret*.neon
 /source-assets/
 /www/assets/uploads/*
@@ -20,6 +21,7 @@
 # Database exports and local backups
 *.sql
 !database/schema.sql
+!database/migrations/*.sql
 *.sql.gz
 *.dump
 *.bak

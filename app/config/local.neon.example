@@ -1,5 +1,5 @@
-# Copy this file to app/config/local.neon and enter the database credentials
-# supplied by the hosting provider. Keep local.neon outside www/.
+# Copy this file to app/config/local.neon and enter your local database credentials.
+# local.neon is ignored by Git; do not commit credentials.
 parameters:
 	database:
 		dsn: "mysql:host=localhost;dbname=YOUR_DATABASE;charset=utf8mb4"

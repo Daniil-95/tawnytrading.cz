@@ -44,11 +44,34 @@ composer assets:css
 php -S 127.0.0.1:8000 -t www
 ```
 
-1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`.
-2. Importujte `database/schema.sql` do prázdné databáze.
-3. Spusťte `php bin\initialize-site.php`, který vloží výchozí texty, navigaci, sekce GDPR a reference a připraví menší varianty výchozích fotografií. Již upravené záznamy nepřepisuje.
+1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`. Tento soubor je ignorován Gitem; do repozitáře patří pouze vzor `local.neon.example`.
+2. Do prázdné databáze importujte `database/schema.sql`, poté jednou `database/seed.sql`. Seed obsahuje pouze 190 referencí; opakovaný import vytvoří jejich duplicity.
+3. Spusťte `php bin\initialize-site.php`. Tento příkaz doplní výchozí texty, navigaci, sekce GDPR a připraví varianty fotografií. Nepřepisuje uložené texty; navigaci a GDPR vloží, pokud jsou jejich tabulky prázdné. Již vložené reference nepřidává znovu.
 4. V důvěryhodném terminálu nastavte dočasné proměnné prostředí `TAWNY_ADMIN_USERNAME` a `TAWNY_ADMIN_PASSWORD` (12 až 72 bajtů) a spusťte `php bin\create-first-admin.php`. Poté proměnné prostředí odstraňte. Nikdy nedávejte heslo do Git, URL ani webového formuláře pro veřejné vytvoření účtu.
 5. Přihlaste se na `/admin/prihlaseni/`. Další administrátory lze vytvořit po přihlášení v sekci Administrátoři.
+
+### Změny schématu databáze
+
+`database/schema.sql` je výchozí schéma pro novou databázi, nikoli aktualizace existující databáze. Každou budoucí změnu schématu uložte jako nový, časově označený SQL soubor do `database/migrations/` (například `20261204_1200_add_example_column.sql`); již použitou migraci neupravujte. Migrace aplikujte v pořadí podle názvu, po záloze, jednou na každou databázi přes Adminer. Do Git se ukládají soubory migrací, ne exporty databáze. Aktuální projekt migrace nespouští automaticky ani nevede jejich historii v databázi — po aplikování si poznamenejte název migrace pro dané prostředí. Změny výchozích textů a navigace patří do `data/` a inicializují se příkazem `bin/initialize-site.php`, ne opakovaným importem `seed.sql`.
+
+### Produkční prostředí
+
+Na produkčním serveru zkopírujte `app/config/production.neon.example` do `app/config/production.neon` a vložte přístupové údaje databáze hostingu. Nastavte proměnnou prostředí `APP_ENV=production` pro PHP/webový proces. Produkční soubor je ignorován Gitem stejně jako lokální konfigurace; do repozitáře se nasazují pouze vzorové soubory. Pokud chybí konfigurace vybraného prostředí nebo má `APP_ENV` neplatnou hodnotu, aplikace skončí s chybou místo použití výchozích přihlašovacích údajů.
+
+### Databáze ve WAMPu
+
+1. Spusťte Wampserver a v jeho nabídce otevřete phpMyAdmin (obvykle také `http://localhost/phpmyadmin/`).
+2. Vytvořte prázdnou databázi, vyberte ji a na kartě **Import** naimportujte `database/schema.sql`. Databáze se nekompiluje: schéma vytvoří tabulky a MariaDB/MySQL uchovává jejich data ve svém datovém adresáři. Jeho skutečné umístění zjistíte v položce `datadir` v `my.ini` právě aktivní verze MariaDB/MySQL; databáze není soubor v tomto projektu.
+3. Zkopírujte `app/config/local.neon.example` do `app/config/local.neon` a vyplňte název databáze, databázového uživatele a jeho heslo. Tyto údaje nejsou přihlašovací údaje administrátora webu.
+4. Prohlížení a úpravy tabulek provádějte v phpMyAdmin po výběru databáze. Před změnami vytvořte export/zálohu. Výchozí texty a další obsah aplikace vloží `php bin\initialize-site.php`.
+
+Počet administrátorských účtů zjistíte v phpMyAdmin spuštěním:
+
+```sql
+SELECT COUNT(*) AS administrator_count FROM admin_users;
+```
+
+Výchozí přihlašovací jméno ani heslo aplikace nemá; hesla se ukládají pouze jako hash a nelze je zobrazit. Počet účtů i jejich správu najdete také v administraci v sekci **Administrátoři**. Pokud účet ještě neexistuje, vytvořte první pomocí `bin\create-first-admin.php` podle postupu výše. Pokud účet již existuje a nemáte k němu přístup, požádejte současného správce o vytvoření účtu nebo změnu hesla; nespouštějte inicializaci znovu kvůli resetu hesla.
 
 ## Nasazení
 

@@ -26,9 +26,23 @@ $configurator->setTimeZone('Europe/Prague');
 $configurator->setTempDirectory(APP_ROOT . '/temp');
 $configurator->addConfig(APP_ROOT . '/app/config/common.neon');
 
-$localConfig = APP_ROOT . '/app/config/local.neon';
-if (is_file($localConfig)) {
-	$configurator->addConfig($localConfig);
+$environment = getenv('APP_ENV');
+if ($environment === false || $environment === '') {
+	$environment = 'local';
 }
+if (!in_array($environment, ['local', 'production'], true)) {
+	throw new RuntimeException('APP_ENV must be "local" or "production".');
+}
+
+$environmentConfig = APP_ROOT . '/app/config/' . $environment . '.neon';
+if (!is_file($environmentConfig)) {
+	throw new RuntimeException(sprintf(
+		'Missing %s configuration. Copy app/config/%s.neon.example to app/config/%s.neon.',
+		$environment,
+		$environment,
+		$environment,
+	));
+}
+$configurator->addConfig($environmentConfig);
 
 return $configurator->createContainer();
