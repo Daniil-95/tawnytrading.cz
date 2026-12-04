@@ -44,7 +44,7 @@ final class NavigationRepository
 		return is_array($item) ? $item : null;
 	}
 
-	public function save(?int $id, string $label, string $target, int $sortOrder, bool $visible): void
+	public function save(int $id, string $label, string $target, int $sortOrder, bool $visible): void
 	{
 		if (!in_array($target, self::ALLOWED_TARGETS, true)) {
 			throw new RuntimeException('Cíl navigace není povolen.');
@@ -56,27 +56,12 @@ final class NavigationRepository
 			'sort_order' => $sortOrder,
 			'is_visible' => $visible ? 1 : 0,
 		];
-		if ($id === null) {
-			$statement = $this->connection()->prepare(
-				'INSERT INTO navigation_items (label, target, sort_order, is_visible)
-				VALUES (:label, :target, :sort_order, :is_visible)',
-			);
-			$statement->execute($payload);
-			return;
-		}
-
 		$payload['id'] = $id;
 		$statement = $this->connection()->prepare(
 			'UPDATE navigation_items SET label = :label, target = :target, sort_order = :sort_order,
 			is_visible = :is_visible, updated_at = CURRENT_TIMESTAMP WHERE id = :id',
 		);
 		$statement->execute($payload);
-	}
-
-	public function delete(int $id): void
-	{
-		$statement = $this->connection()->prepare('DELETE FROM navigation_items WHERE id = :id');
-		$statement->execute(['id' => $id]);
 	}
 
 	public function seedDefaults(): void

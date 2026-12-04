@@ -24,6 +24,37 @@ final class ReferenceRepository
 		return $statement->fetchAll();
 	}
 
+	public function countAll(): int
+	{
+		$connection = $this->connections->getConnection();
+		if ($connection === null) {
+			return count($this->loadInitialList());
+		}
+
+		return (int) $connection->query('SELECT COUNT(*) FROM `references`')->fetchColumn();
+	}
+
+	/** @return list<array{id: int|null, title: string, sort_order: int}> */
+	public function page(int $page, int $perPage): array
+	{
+		if ($page < 1 || $perPage < 1) {
+			throw new \InvalidArgumentException('Číslo stránky a počet položek musí být kladné.');
+		}
+
+		$connection = $this->connections->getConnection();
+		if ($connection === null) {
+			return array_slice($this->loadInitialList(), ($page - 1) * $perPage, $perPage);
+		}
+
+		$statement = $connection->prepare(
+			'SELECT id, title, sort_order FROM `references` ORDER BY sort_order, id LIMIT :limit OFFSET :offset',
+		);
+		$statement->bindValue('limit', $perPage, PDO::PARAM_INT);
+		$statement->bindValue('offset', ($page - 1) * $perPage, PDO::PARAM_INT);
+		$statement->execute();
+		return $statement->fetchAll();
+	}
+
 	/** @return array{id: int, title: string, sort_order: int}|null */
 	public function find(int $id): ?array
 	{

@@ -1,34 +1,39 @@
 {block content}
 <main id="main" class="admin-page">
 	<div class="admin-editor">
-		<div class="admin-heading"><div><span class="eyebrow">Nastavení webu</span><h1>Navigace webu</h1><p>Toto je menu v horní části webu. Každý odkaz vede na vybranou sekci hlavní stránky.</p></div></div>
-		<section class="admin-panel" aria-labelledby="navigation-form-title">
-			<h2 id="navigation-form-title">{if $editing}Upravit položku{else}Přidat položku{/if}</h2>
-			<form method="post" action="{$basePath}/admin/navigace/" class="admin-form admin-field-grid">
-				<input type="hidden" name="csrf" value="{$csrfToken}">
-				<input type="hidden" name="operation" value="save">
-				{if $editing}<input type="hidden" name="id" value="{$editing['id']}">{/if}
-				<div class="admin-field">
-					<label for="nav-label">Text odkazu</label>
-					<input id="nav-label" name="label" type="text" maxlength="100" required value="{if $editing}{$editing['label']}{/if}">
-				</div>
-				<div class="admin-field">
-					<label for="nav-target">Cíl</label>
-					<select id="nav-target" name="target" required>
-						{foreach $targets as $target => $targetLabel}
-							<option value="{$target}"{if $editing && $editing['target'] === $target} selected{/if}>{$targetLabel}</option>
-						{/foreach}
-					</select>
-				</div>
-				<div class="admin-field">
-					<label for="nav-order">Pozice v menu</label>
-					<input id="nav-order" name="sort_order" type="number" min="-10000" max="10000" required value="{if $editing}{$editing['sort_order']}{else}50{/if}">
-					<p class="admin-field-help">Menší číslo zobrazí odkaz dříve.</p>
-				</div>
-				<label class="admin-checkbox"><input type="checkbox" name="is_visible" value="1"{if !$editing || $editing['is_visible']} checked{/if}> Zobrazit na webu</label>
-				<div class="form-actions"><button class="button button--primary" type="submit">Uložit položku</button>{if $editing}<a class="text-link" href="{$basePath}/admin/navigace/">Zrušit úpravu</a>{/if}</div>
-			</form>
-		</section>
+		<div class="admin-heading"><div><span class="eyebrow">Nastavení webu</span><h1>Navigace webu</h1><p>Vyberte položku menu, kterou chcete upravit.</p></div></div>
+		{if $editing}
+			<section class="admin-panel" aria-labelledby="navigation-form-title">
+				<h2 id="navigation-form-title">Upravit položku menu</h2>
+				<form method="post" action="{$basePath}/admin/navigace/" class="admin-form admin-field-grid">
+					<input type="hidden" name="csrf" value="{$csrfToken}">
+					<input type="hidden" name="operation" value="save">
+					<input type="hidden" name="id" value="{$editing['id']}">
+					<div class="admin-field">
+						<label for="nav-label">Text odkazu</label>
+						<input id="nav-label" name="label" type="text" maxlength="100" required value="{$editing['label']}">
+					</div>
+					<div class="admin-field">
+						<label for="nav-target">Odkaz vede na</label>
+						<select id="nav-target" name="target" required>
+							{foreach $targets as $target => $targetLabel}
+								<option value="{$target}"{if $editing['target'] === $target} selected{/if}>{$targetLabel}</option>
+							{/foreach}
+						</select>
+					</div>
+					<div class="admin-field">
+						<label for="nav-order">Pozice v menu</label>
+						<input id="nav-order" name="sort_order" type="number" min="-10000" max="10000" required value="{$editing['sort_order']}">
+						<p class="admin-field-help">Menší číslo zobrazí odkaz dříve.</p>
+					</div>
+					<label class="admin-checkbox"><input type="checkbox" name="is_visible" value="1"{if $editing['is_visible']} checked{/if}> Zobrazit na webu</label>
+					<div class="form-actions">
+						<button class="button button--primary" type="submit">Uložit změny</button>
+						<a class="text-link" href="{$basePath}/admin/navigace/">Zrušit</a>
+					</div>
+				</form>
+			</section>
+		{/if}
 		<section class="admin-list" aria-labelledby="navigation-list-title">
 			<div class="admin-list-heading"><h2 id="navigation-list-title">Položky navigace</h2><span>{$items|length} položek</span></div>
 			<ol class="admin-reference-list">
@@ -43,10 +48,6 @@
 						</div>
 						<div class="reference-controls">
 							<a class="icon-button" href="{$basePath}/admin/navigace/?edit={$item['id']}">Upravit</a>
-							<form method="post" action="{$basePath}/admin/navigace/" data-confirm="Opravdu chcete odstranit tuto položku?">
-								<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="delete"><input type="hidden" name="id" value="{$item['id']}">
-								<button type="submit" class="icon-button icon-button--delete">Smazat</button>
-							</form>
 						</div>
 					</li>
 				{/foreach}

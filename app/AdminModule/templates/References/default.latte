@@ -14,6 +14,7 @@
 	<form method="post" action="{$basePath}/admin/reference/" class="admin-form">
 		<input type="hidden" name="csrf" value="{$csrfToken}">
 		<input type="hidden" name="operation" value="save-heading">
+		<input type="hidden" name="page" value="{$referencePage}">
 		<div class="admin-field">
 			<label for="reference-heading">Nadpis sekce</label>
 			<input id="reference-heading" name="heading" type="text" maxlength="255" required value="{$referenceHeading}">
@@ -26,6 +27,7 @@
 		<h2 id="form-title">{if $editingReference}Upravit referenci{else}Přidat referenci{/if}</h2>
 		<form method="post" action="{$basePath}/admin/reference/" class="admin-form admin-form--inline">
 			<input type="hidden" name="csrf" value="{$csrfToken}">
+			<input type="hidden" name="page" value="{$referencePage}">
 			{if $editingReference}<input type="hidden" name="operation" value="edit"><input type="hidden" name="id" value="{$editingReference['id']}">{else}<input type="hidden" name="operation" value="add">{/if}
 			<label for="title">Název reference</label>
 			<input id="title" name="title" type="text" maxlength="255" required value="{if $editingReference}{$editingReference['title']}{/if}">
@@ -34,29 +36,55 @@
 	</section>
 
 	<section class="admin-list" aria-labelledby="list-title">
-		<div class="admin-list-heading"><h2 id="list-title">Veřejné reference</h2><span>{$references|length} položek</span></div>
+		<div class="admin-list-heading"><h2 id="list-title">Veřejné reference</h2><span>{$referenceTotal} položek</span></div>
 		<ol class="admin-reference-list">
 			{foreach $references as $reference}
 				<li>
 					<span class="admin-reference-title">{$reference['title']}</span>
 					<div class="reference-controls">
 						<form method="post" action="{$basePath}/admin/reference/" aria-label="Posunout výš">
-							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="move-up"><input type="hidden" name="id" value="{$reference['id']}">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="page" value="{$referencePage}"><input type="hidden" name="operation" value="move-up"><input type="hidden" name="id" value="{$reference['id']}">
 							<button type="submit" class="icon-button" aria-label="Posunout výš">↑</button>
 						</form>
 						<form method="post" action="{$basePath}/admin/reference/" aria-label="Posunout níž">
-							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="move-down"><input type="hidden" name="id" value="{$reference['id']}">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="page" value="{$referencePage}"><input type="hidden" name="operation" value="move-down"><input type="hidden" name="id" value="{$reference['id']}">
 							<button type="submit" class="icon-button" aria-label="Posunout níž">↓</button>
 						</form>
-						<a class="icon-button" href="{$basePath}/admin/reference/?edit={$reference['id']}#edit-form" aria-label="Upravit referenci">Upravit</a>
+						<a class="icon-button" href="{$basePath}/admin/reference/?edit={$reference['id']}&amp;page={$referencePage}#edit-form" aria-label="Upravit referenci">Upravit</a>
 						<form method="post" action="{$basePath}/admin/reference/" aria-label="Odstranit referenci">
-							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="delete"><input type="hidden" name="id" value="{$reference['id']}">
+							<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="page" value="{$referencePage}"><input type="hidden" name="operation" value="delete"><input type="hidden" name="id" value="{$reference['id']}">
 							<button type="submit" class="icon-button icon-button--delete" aria-label="Odstranit referenci" data-confirm="Opravdu chcete odstranit tuto referenci?">Smazat</button>
 						</form>
 					</div>
 				</li>
 			{/foreach}
 		</ol>
+		<nav class="admin-pagination" aria-label="Stránkování referencí">
+			<div class="admin-pagination__controls">
+				{if $referencePage > 1}
+					<a class="admin-pagination__button" href="{$basePath}/admin/reference/?page=1" aria-label="První stránka" title="První stránka">«</a>
+					<a class="admin-pagination__button" href="{$basePath}/admin/reference/?page={$referencePage - 1}" aria-label="Předchozí stránka" title="Předchozí stránka">‹</a>
+				{else}
+					<span class="admin-pagination__button is-disabled" aria-disabled="true" aria-label="První stránka">«</span>
+					<span class="admin-pagination__button is-disabled" aria-disabled="true" aria-label="Předchozí stránka">‹</span>
+				{/if}
+				{foreach $referencePages as $pageNumber}
+					{if $pageNumber === $referencePage}
+						<span class="admin-pagination__button is-current" aria-current="page">{$pageNumber}</span>
+					{else}
+						<a class="admin-pagination__button" href="{$basePath}/admin/reference/?page={$pageNumber}">{$pageNumber}</a>
+					{/if}
+				{/foreach}
+				{if $referencePage < $referencePageCount}
+					<a class="admin-pagination__button" href="{$basePath}/admin/reference/?page={$referencePage + 1}" aria-label="Další stránka" title="Další stránka">›</a>
+					<a class="admin-pagination__button" href="{$basePath}/admin/reference/?page={$referencePageCount}" aria-label="Poslední stránka" title="Poslední stránka">»</a>
+				{else}
+					<span class="admin-pagination__button is-disabled" aria-disabled="true" aria-label="Další stránka">›</span>
+					<span class="admin-pagination__button is-disabled" aria-disabled="true" aria-label="Poslední stránka">»</span>
+				{/if}
+			</div>
+			<span class="admin-pagination__summary">Stránka {$referencePage} z {$referencePageCount}</span>
+		</nav>
 	</section>
 </main>
 {/block}

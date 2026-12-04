@@ -25,7 +25,7 @@ final class ContentPresenter extends AuthenticatedPresenter
 		],
 		'services' => [
 			'title' => 'Naše služby',
-			'description' => 'Upravte nadpis i jednotlivé služby. Jejich pořadí odpovídá zobrazení na webu.',
+			'description' => 'Upravte nadpis a tři stávající služby. Jejich počet i pořadí jsou pevně dané.',
 			'forms' => [
 				'services-heading' => [
 					'title' => 'Nadpis sekce',

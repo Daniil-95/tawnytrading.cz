@@ -1,7 +1,7 @@
 {block content}
 <main id="main" class="admin-page">
 	<div class="admin-editor">
-		<div class="admin-heading"><div><span class="eyebrow">Právní informace</span><h1>Ochrana osobních údajů</h1><p>Upravte nadpis stránky a její textové části.</p></div></div>
+		<div class="admin-heading"><div><span class="eyebrow">Právní informace</span><h1>Ochrana osobních údajů</h1><p>Upravte nadpis a celý text stránky v jednom editoru.</p></div></div>
 		<section class="admin-panel" aria-labelledby="gdpr-title-form">
 			<h2 id="gdpr-title-form">Nadpis stránky</h2>
 			<form method="post" action="{$basePath}/admin/gdpr/" class="admin-form">
@@ -14,40 +14,41 @@
 				<button class="button button--primary" type="submit">Uložit nadpis</button>
 			</form>
 		</section>
-		<section class="admin-panel" aria-labelledby="gdpr-form-title">
-			<h2 id="gdpr-form-title">{if $editing}Upravit sekci{else}Přidat sekci{/if}</h2>
+		<section class="admin-panel" aria-labelledby="gdpr-content-title">
+			<h2 id="gdpr-content-title">Text stránky</h2>
+			<p class="admin-content-form-help">Formátování, nadpisy a seznamy se zobrazí na stránce ochrany osobních údajů.</p>
 			<form method="post" action="{$basePath}/admin/gdpr/" class="admin-form">
 				<input type="hidden" name="csrf" value="{$csrfToken}">
-				<input type="hidden" name="operation" value="save">
-				{if $editing}<input type="hidden" name="id" value="{$editing['id']}">{/if}
-				<label for="gdpr-heading">Nadpis (nepovinný)</label>
-				<input id="gdpr-heading" name="heading" type="text" maxlength="255" value="{if $editing && $editing['heading'] !== null}{$editing['heading']}{/if}">
-				<label for="gdpr-body">Odstavce (každý na novém řádku)</label>
-				<textarea id="gdpr-body" name="body" rows="7" maxlength="10000">{if $editing}{implode("\n", $editing['paragraphs'])}{/if}</textarea>
-				<label for="gdpr-list">Položky seznamu (každá na novém řádku)</label>
-				<textarea id="gdpr-list" name="list" rows="5" maxlength="10000">{if $editing}{implode("\n", $editing['list'])}{/if}</textarea>
-				<label for="gdpr-order">Pořadí</label>
-				<input id="gdpr-order" name="sort_order" type="number" min="-10000" max="10000" required value="{if $editing}{$editing['sort_order']}{else}10{/if}">
-				<div class="form-actions"><button class="button button--primary" type="submit">Uložit sekci</button>{if $editing}<a class="text-link" href="{$basePath}/admin/gdpr/">Zrušit úpravu</a>{/if}</div>
+				<input type="hidden" name="operation" value="save-content">
+				<div class="admin-field">
+					<label for="gdpr-content-editor">Obsah stránky</label>
+					<textarea id="gdpr-content-editor" name="content_html" rows="20" required>{$legalContentHtml}</textarea>
+				</div>
+				<div class="form-actions">
+					<button class="button button--primary" type="submit">Uložit text stránky</button>
+				</div>
 			</form>
-		</section>
-		<section class="admin-list" aria-labelledby="gdpr-list-title">
-			<div class="admin-list-heading"><h2 id="gdpr-list-title">Sekce na webu</h2><span>{$sections|length} sekcí</span></div>
-			<ol class="admin-reference-list">
-				{foreach $sections as $section}
-					<li>
-						<div class="admin-reference-title"><strong>{$section['heading'] ?? 'Úvodní text'}</strong><span>Pořadí {$section['sort_order']}</span></div>
-						<div class="reference-controls">
-							<a class="icon-button" href="{$basePath}/admin/gdpr/?edit={$section['id']}">Upravit</a>
-							<form method="post" action="{$basePath}/admin/gdpr/" data-confirm="Opravdu chcete odstranit tuto sekci?">
-								<input type="hidden" name="csrf" value="{$csrfToken}"><input type="hidden" name="operation" value="delete"><input type="hidden" name="id" value="{$section['id']}">
-								<button type="submit" class="icon-button icon-button--delete">Smazat</button>
-							</form>
-						</div>
-					</li>
-				{/foreach}
-			</ol>
 		</section>
 	</div>
 </main>
+{/block}
+
+{block scripts}
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/tinymce.min.js"></script>
+<script>
+	tinymce.init({
+		selector: '#gdpr-content-editor',
+		language: 'cs',
+		language_url: 'https://cdn.jsdelivr.net/npm/tinymce-i18n@26.11.2/langs6/cs.js',
+		height: 400,
+		plugins: 'link image lists code table media',
+		toolbar: 'undo redo | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | code',
+		toolbar_mode: 'wrap',
+		menubar: false,
+		branding: false,
+		promotion: false,
+		statusbar: true,
+		mobile: { height: 300, toolbar_mode: 'scrolling' }
+	});
+</script>
 {/block}

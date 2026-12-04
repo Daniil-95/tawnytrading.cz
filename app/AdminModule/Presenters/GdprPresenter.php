@@ -15,21 +15,21 @@ final class GdprPresenter extends AuthenticatedPresenter
 		parent::__construct();
 	}
 
-	public function renderDefault(?int $edit = null): void
+	public function renderDefault(): void
 	{
 		if ($this->getHttpRequest()->isMethod('POST')) {
 			$this->processPost();
 		}
-		$editing = $edit === null ? null : $this->sections->find($edit);
-		if ($edit !== null && $editing === null) {
-			$this->error('Sekce GDPR nebyla nalezena.', 404);
-		}
+
+		$content = $this->content->all();
+		$legalContent = $content['legal.content_html'] !== ''
+			? $content['legal.content_html']
+			: $this->sections->legacyContentHtml();
 		$this->template->pageTitle = 'Ochrana osobních údajů | TAWNY TRADING';
 		$this->template->metaDescription = 'Úprava textu GDPR.';
 		$this->template->canonicalUrl = 'https://tawnytrading.cz/admin/gdpr/';
-		$this->template->sections = $this->sections->all();
-		$this->template->editing = $editing;
-		$this->template->pageHeading = $this->content->all()['legal.title'];
+		$this->template->pageHeading = $content['legal.title'];
+		$this->template->legalContentHtml = $this->sections->sanitizeRichContent($legalContent);
 	}
 
 	private function processPost(): void
@@ -37,8 +37,6 @@ final class GdprPresenter extends AuthenticatedPresenter
 		$post = $this->getHttpRequest()->getPost();
 		$this->requireValidCsrf($post['csrf'] ?? null);
 		$operation = $post['operation'] ?? null;
-		$id = filter_var($post['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-
 		if ($operation === 'save-title') {
 			$title = $post['title'] ?? null;
 			if (!is_string($title) || trim($title) === '' || mb_strlen(trim($title), 'UTF-8') > 255) {
@@ -51,42 +49,24 @@ final class GdprPresenter extends AuthenticatedPresenter
 			$this->redirect(':Admin:Gdpr:default');
 		}
 
-		if ($operation === 'delete' && $id !== false) {
-			$this->sections->delete((int) $id);
-			$this->flashMessage('Sekce GDPR byla odstraněna.', 'success');
-			$this->redirect(':Admin:Gdpr:default');
-		}
-		if ($operation !== 'save' || ($id === false && isset($post['id']))) {
+		if ($operation !== 'save-content') {
 			$this->error('Požadavek nelze zpracovat.', 400);
 		}
 
-		$heading = $post['heading'] ?? null;
-		$body = $post['body'] ?? null;
-		$list = $post['list'] ?? null;
-		$order = filter_var($post['sort_order'] ?? null, FILTER_VALIDATE_INT);
-		if (
-			!is_string($heading)
-			|| mb_strlen(trim($heading), 'UTF-8') > 255
-			|| !is_string($body)
-			|| mb_strlen($body, 'UTF-8') > 10000
-			|| !is_string($list)
-			|| mb_strlen($list, 'UTF-8') > 10000
-			|| (trim($body) === '' && trim($list) === '')
-			|| $order === false
-			|| $order < -10000
-			|| $order > 10000
-		) {
-			$this->flashMessage('Vyplňte text nebo seznam a zkontrolujte ostatní hodnoty.', 'error');
+		$html = $post['content_html'] ?? null;
+		if (!is_string($html) || mb_strlen($html, 'UTF-8') > 50000) {
+			$this->flashMessage('Obsah stránky je příliš dlouhý nebo neplatný.', 'error');
 			$this->redirect(':Admin:Gdpr:default');
 		}
 
-		$this->sections->save(
-			isset($post['id']) ? (int) $id : null,
-			trim($heading),
-			$body,
-			$list,
-			$order,
-		);
+		$sanitizedHtml = $this->sections->sanitizeRichContent($html);
+		$plainText = html_entity_decode(strip_tags($sanitizedHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		if (trim($plainText, " \t\n\r\0\x0B\xC2\xA0") === '') {
+			$this->flashMessage('Text stránky nesmí být prázdný.', 'error');
+			$this->redirect(':Admin:Gdpr:default');
+		}
+
+		$this->content->saveMany(['legal.content_html' => $sanitizedHtml]);
 		$this->flashMessage('Text GDPR byl uložen.', 'success');
 		$this->redirect(':Admin:Gdpr:default');
 	}

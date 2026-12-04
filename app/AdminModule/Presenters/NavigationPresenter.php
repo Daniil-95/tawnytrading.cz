@@ -44,14 +44,11 @@ final class NavigationPresenter extends AuthenticatedPresenter
 		$operation = $post['operation'] ?? null;
 		$id = filter_var($post['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
-		if ($operation === 'delete' && $id !== false) {
-			$this->navigation->delete((int) $id);
-			$this->flashMessage('Položka navigace byla odstraněna.', 'success');
-			$this->redirect(':Admin:Navigation:default');
-		}
-
-		if ($operation !== 'save' || ($id === false && isset($post['id']))) {
+		if ($operation !== 'save' || $id === false) {
 			$this->error('Požadavek nelze zpracovat.', 400);
+		}
+		if ($this->navigation->find((int) $id) === null) {
+			$this->error('Položka navigace nebyla nalezena.', 404);
 		}
 		$label = $post['label'] ?? null;
 		$target = $post['target'] ?? null;
@@ -71,7 +68,7 @@ final class NavigationPresenter extends AuthenticatedPresenter
 		}
 
 		$this->navigation->save(
-			isset($post['id']) ? (int) $id : null,
+			(int) $id,
 			trim($label),
 			$target,
 			$order,

@@ -86,12 +86,20 @@
   font-size: 1.25rem;
 }
 
-.legal-content p {
+.legal-content h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.1rem;
+}
+
+.legal-content p,
+.legal-content div {
   margin: 0 0 10px;
   line-height: 1.7;
 }
 
-.legal-content ul {
+.legal-content ul,
+.legal-content ol {
   display: grid;
   gap: 6px;
   margin: 10px 0 0;

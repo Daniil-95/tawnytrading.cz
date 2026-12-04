@@ -21,12 +21,15 @@ final class GdprPresenter extends BasePresenter
 	public function renderDefault(): void
 	{
 		$content = $this->siteContent->all();
+		$legalContent = $content['legal.content_html'] !== ''
+			? $content['legal.content_html']
+			: $this->legalSections->legacyContentHtml();
 		$this->template->pageTitle = $content['seo.gdpr.title'];
 		$this->template->metaDescription = $content['seo.gdpr.description'];
 		$this->template->pageHeading = $content['legal.title'];
 		$this->template->canonicalUrl = 'https://tawnytrading.cz/ochrana-osobnich-udaju/';
 		$this->template->isAdmin = false;
-		$this->template->legalSections = $this->legalSections->all();
+		$this->template->legalContentHtml = $this->legalSections->sanitizeRichContent($legalContent);
 		$this->template->navigation = $this->navigation->all(true);
 		$this->template->phoneHref = 'tel:' . preg_replace('/[^0-9+]/', '', $content['contact.phone']);
 		$this->template->content = $content;

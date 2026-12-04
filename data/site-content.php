@@ -41,6 +41,7 @@ return [
 	'home.references.title' => 'Reference',
 	'home.contact.title' => 'Kontakt',
 	'legal.title' => 'Ochrana osobních údajů',
+	'legal.content_html' => '',
 	'home.image.hero_main' => 'assets/images/outdoor-measurement.jpg',
 	'home.image.hero_equipment' => 'assets/images/measurement-meter-outdoor.jpg',
 	'home.image.hero_room' => 'assets/images/measurement-room.jpg',
