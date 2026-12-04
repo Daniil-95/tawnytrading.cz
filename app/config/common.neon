@@ -1,4 +1,5 @@
 parameters:
+	adminSetupKey: ''
 	database:
 		dsn: ''
 		user: ''
@@ -18,6 +19,7 @@ services:
 	navigationRepository: App\Model\NavigationRepository
 	legalSectionRepository: App\Model\LegalSectionRepository
 	adminUserRepository: App\Model\AdminUserRepository
+	adminSetupToken: App\Security\AdminSetupToken(%adminSetupKey%)
 	adminAuthenticator: App\Security\AdminAuthenticator
 	loginRateLimiter: App\Security\LoginRateLimiter
 	responsiveImageManager: App\Model\ResponsiveImageManager

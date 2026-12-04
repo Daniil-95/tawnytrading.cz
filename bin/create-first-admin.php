@@ -21,10 +21,9 @@ if (!preg_match('/^[\pL\pN._@-]{3,100}$/u', $username)) {
 
 $container = require dirname(__DIR__) . '/bootstrap.php';
 $users = $container->getByType(AdminUserRepository::class);
-if ($users->count() > 0) {
-	fwrite(STDERR, "První účet již existuje. Další účet vytvořte po přihlášení v administraci.\n");
+if (!$users->createFirst($username, $password)) {
+	fwrite(STDERR, "První účet již existuje nebo se právě vytváří.\n");
 	exit(1);
 }
 
-$users->create($username, $password);
 fwrite(STDOUT, "První administrátorský účet byl vytvořen.\n");

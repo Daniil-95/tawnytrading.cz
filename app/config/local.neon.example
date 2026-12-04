@@ -1,6 +1,7 @@
 # Copy this file to app/config/local.neon and enter your local database credentials.
 # local.neon is ignored by Git; do not commit credentials.
 parameters:
+	adminSetupKey: ''
 	database:
 		dsn: "mysql:host=localhost;dbname=YOUR_DATABASE;charset=utf8mb4"
 		user: "YOUR_DATABASE_USER"

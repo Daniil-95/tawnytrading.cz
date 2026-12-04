@@ -38,6 +38,29 @@ final class AdminUserRepository
 		]);
 	}
 
+	public function createFirst(string $username, string $password): bool
+	{
+		$connection = $this->connection();
+		$lockName = 'tawnytrading_admin_initial_setup';
+		$lock = $connection->prepare('SELECT GET_LOCK(:lock_name, 5)');
+		$lock->execute(['lock_name' => $lockName]);
+		if ((int) $lock->fetchColumn() !== 1) {
+			return false;
+		}
+
+		try {
+			if ((int) $connection->query('SELECT COUNT(*) FROM admin_users')->fetchColumn() !== 0) {
+				return false;
+			}
+			$this->create($username, $password);
+			return true;
+		} finally {
+			$release = $connection->prepare('SELECT RELEASE_LOCK(:lock_name)');
+			$release->execute(['lock_name' => $lockName]);
+			$release->fetchColumn();
+		}
+	}
+
 	public function updatePassword(int $id, string $password): void
 	{
 		$this->validatePassword($password);

@@ -1,6 +1,7 @@
 # Copy this file to app/config/production.neon on the production server.
 # production.neon is ignored by Git; enter the credentials supplied by the host.
 parameters:
+	adminSetupKey: ''
 	database:
 		dsn: "mysql:host=YOUR_DATABASE_HOST;dbname=YOUR_DATABASE;charset=utf8mb4"
 		user: "YOUR_DATABASE_USER"

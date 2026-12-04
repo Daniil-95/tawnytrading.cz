@@ -14,6 +14,7 @@ final class RouterFactory
 		$router->addRoute('ochrana-osobnich-udaju/', 'Front:Gdpr:default');
 		$router->addRoute('admin/', 'Admin:Dashboard:default');
 		$router->addRoute('admin/prihlaseni/', 'Admin:Login:default');
+		$router->addRoute('admin/prvni-pristup/', 'Admin:Setup:default');
 		$router->addRoute('admin/reference/', 'Admin:References:default');
 		$router->addRoute('admin/obsah/', 'Admin:Content:default');
 		$router->addRoute('admin/navigace/', 'Admin:Navigation:default');

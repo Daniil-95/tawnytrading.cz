@@ -47,7 +47,7 @@ php -S 127.0.0.1:8000 -t www
 1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`. Tento soubor je ignorován Gitem; do repozitáře patří pouze vzor `local.neon.example`.
 2. Do prázdné databáze importujte `database/schema.sql`, poté jednou `database/seed.sql`. Seed obsahuje pouze 190 referencí; opakovaný import vytvoří jejich duplicity.
 3. Spusťte `php bin\initialize-site.php`. Tento příkaz doplní výchozí texty, navigaci, sekce GDPR a připraví varianty fotografií. Nepřepisuje uložené texty; navigaci a GDPR vloží, pokud jsou jejich tabulky prázdné. Již vložené reference nepřidává znovu.
-4. V důvěryhodném terminálu nastavte dočasné proměnné prostředí `TAWNY_ADMIN_USERNAME` a `TAWNY_ADMIN_PASSWORD` (12 až 72 bajtů) a spusťte `php bin\create-first-admin.php`. Poté proměnné prostředí odstraňte. Nikdy nedávejte heslo do Git, URL ani webového formuláře pro veřejné vytvoření účtu.
+4. Pro lokální vývoj vytvořte první účet v důvěryhodném terminálu pomocí `bin\create-first-admin.php` a dočasných proměnných `TAWNY_ADMIN_USERNAME` a `TAWNY_ADMIN_PASSWORD` (12 až 72 bajtů). Na hostingu bez přístupu k příkazové řádce použijte jednorázovou webovou stránku popsanou níže.
 5. Přihlaste se na `/admin/prihlaseni/`. Další administrátory lze vytvořit po přihlášení v sekci Administrátoři.
 
 ### Změny schématu databáze
@@ -57,6 +57,8 @@ php -S 127.0.0.1:8000 -t www
 ### Produkční prostředí
 
 Na produkčním serveru zkopírujte `app/config/production.neon.example` do `app/config/production.neon` a vložte přístupové údaje databáze hostingu. Nastavte proměnnou prostředí `APP_ENV=production` pro PHP/webový proces. Produkční soubor je ignorován Gitem stejně jako lokální konfigurace; do repozitáře se nasazují pouze vzorové soubory. Pokud chybí konfigurace vybraného prostředí nebo má `APP_ENV` neplatnou hodnotu, aplikace skončí s chybou místo použití výchozích přihlašovacích údajů.
+
+Pro vytvoření prvního administrátora bez přístupu k příkazové řádce nastavte v `production.neon` hodnotu `adminSetupKey` na vlastní náhodný tajný řetězec o délce 32 až 256 bajtů. Použijte správce hesel pro jeho vytvoření a stránku otevřete pouze přes HTTPS: `https://VAŠE-DOMÉNA/admin/prvni-pristup/`. Zadejte tento kód, zvolte uživatelské jméno a heslo (12 až 72 bajtů). Stránka vrátí 404, jakmile bude vytvořen jakýkoli administrátorský účet nebo nebude nastaven platný kód. Po úspěchu odstraňte `adminSetupKey` z produkční konfigurace. Nikdy nezveřejňujte kód ani přihlašovací údaje a nenechávejte inicializační kód nastavený déle, než je nutné.
 
 ### Databáze ve WAMPu
 

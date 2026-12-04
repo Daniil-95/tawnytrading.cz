@@ -1,0 +1,19 @@
+{block content}
+<main id="main" class="admin-page">
+	<section class="admin-panel login-panel" aria-labelledby="setup-title">
+		<span class="accent-line" aria-hidden="true"></span>
+		<h1 id="setup-title">První administrátorský účet</h1>
+		<p>Tato jednorázová stránka je dostupná pouze do vytvoření prvního účtu.</p>
+		<form method="post" action="{$basePath}/admin/prvni-pristup/" class="admin-form">
+			<input type="hidden" name="csrf" value="{$csrfToken}">
+			<label for="setup-token">Jednorázový ověřovací kód</label>
+			<input id="setup-token" name="setup_token" type="password" autocomplete="off" required>
+			<label for="username">Uživatelské jméno</label>
+			<input id="username" name="username" type="text" minlength="3" maxlength="100" autocomplete="username" required>
+			<label for="password">Heslo (12 až 72 bajtů)</label>
+			<input id="password" name="password" type="password" minlength="12" maxlength="72" autocomplete="new-password" required>
+			<button class="button button--primary" type="submit">Vytvořit účet</button>
+		</form>
+	</section>
+</main>
+{/block}
