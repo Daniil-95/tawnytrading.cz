@@ -4,7 +4,7 @@
 		<div class="hero-inner">
 			<div class="hero-copy">
 				<span class="accent-line" aria-hidden="true"></span>
-				<h1 id="hero-title">{foreach $heroTitleLines as $line}{if !$iterator->first}<br class="desktop-break">{/if}{$line}{/foreach}</h1>
+				<h1 id="hero-title">{foreach $heroTitleLines as $line}{if !$iterator->first}<span class="hero-title-space"> </span>{/if}<span class="hero-title-line">{$line}</span>{/foreach}</h1>
 				<p class="hero-intro">{$content['home.hero.intro']}</p>
 				<div class="hero-actions">
 					<a class="button button--primary" href="#kontakt">{$content['home.hero.primary_label']} <span aria-hidden="true">→</span></a>
@@ -41,19 +41,19 @@
 					<div class="service-top"><span class="service-number">01</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v48M24 16v32M40 16v32M16 24v16M48 24v16M8 28v8M56 28v8"/></svg></div>
 					<h3>{$services[0]['title']}</h3>
 					<p>{$services[0]['intro']}</p>
-					<ul>{foreach $services[0]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
+					<details class="service-details"><summary class="service-details__summary"><span>Konkrétní činnosti</span><span class="service-details__chevron" aria-hidden="true"></span></summary><ul>{foreach $services[0]['items'] as $item}<li>{$item}</li>{/foreach}</ul></details>
 				</article>
 				<article class="service-item">
 					<div class="service-top"><span class="service-number">02</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 8 24 13-24 13L8 21 32 8Zm-24 21 24 13 24-13M8 40l24 13 24-13"/></svg></div>
 					<h3>{$services[1]['title']}</h3>
 					<p>{$services[1]['intro']}</p>
-					<ul>{foreach $services[1]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
+					<details class="service-details"><summary class="service-details__summary"><span>Konkrétní činnosti</span><span class="service-details__chevron" aria-hidden="true"></span></summary><ul>{foreach $services[1]['items'] as $item}<li>{$item}</li>{/foreach}</ul></details>
 				</article>
 				<article class="service-item">
 					<div class="service-top"><span class="service-number">03</span><svg class="service-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m26 6 1-4h10l1 4 5 2 4-2 7 7-2 4 2 5 4 1v10l-4 1-2 5 2 4-7 7-4-2-5 2-1 4H27l-1-4-5-2-4 2-7-7 2-4-2-5-4-1V23l4-1 2-5-2-4 7-7 4 2 5-2Zm6 13a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" transform="translate(1 4) scale(.91)"/></svg></div>
 					<h3>{$services[2]['title']}</h3>
 					<p>{$services[2]['intro']}</p>
-					<ul>{foreach $services[2]['items'] as $item}<li>{$item}</li>{/foreach}</ul>
+					<details class="service-details"><summary class="service-details__summary"><span>Konkrétní činnosti</span><span class="service-details__chevron" aria-hidden="true"></span></summary><ul>{foreach $services[2]['items'] as $item}<li>{$item}</li>{/foreach}</ul></details>
 				</article>
 			</div>
 		</div>
@@ -71,10 +71,24 @@
 		<div class="content-wrap">
 			<div class="section-heading"><h2 id="references-title">{$content['home.references.title']}</h2><span class="accent-line" aria-hidden="true"></span></div>
 			<ol class="reference-list">
-				{foreach $references as $reference}
+				{foreach $featuredReferences as $reference}
 					<li>{$reference['title']}</li>
 				{/foreach}
 			</ol>
+			{if $additionalReferences !== []}
+				<details class="reference-more">
+					<summary class="reference-more__summary">
+						<span class="reference-more__closed">Zobrazit celý seznam ({$referenceTotalCount})</span>
+						<span class="reference-more__open">Skrýt seznam</span>
+						<span class="reference-more__chevron" aria-hidden="true"></span>
+					</summary>
+					<ol class="reference-list reference-list--additional" start="10">
+						{foreach $additionalReferences as $reference}
+							<li>{$reference['title']}</li>
+						{/foreach}
+					</ol>
+				</details>
+			{/if}
 		</div>
 	</section>
 

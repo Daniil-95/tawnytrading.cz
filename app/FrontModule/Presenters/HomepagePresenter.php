@@ -31,7 +31,10 @@ final class HomepagePresenter extends BasePresenter
 		$this->template->isAdmin = false;
 		$this->template->content = $content;
 		$this->template->navigation = $this->navigation->all(true);
-		$this->template->references = $this->references->all();
+		$references = $this->references->all();
+		$this->template->featuredReferences = array_slice($references, 0, 9);
+		$this->template->additionalReferences = array_slice($references, 9);
+		$this->template->referenceTotalCount = count($references);
 		$this->template->heroTitleLines = $this->splitLines($content['home.hero.title']);
 		$this->template->services = [];
 		for ($number = 1; $number <= 3; $number++) {
