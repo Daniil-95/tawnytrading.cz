@@ -101,7 +101,7 @@
 }
 
 .admin-sidebar-link.is-active::before {
-  background: var(--orange);
+  background: var(--orange-focus);
   opacity: 1;
 }
 
@@ -421,7 +421,7 @@
 .eyebrow {
   display: block;
   margin-bottom: 5px;
-  color: var(--orange);
+  color: var(--orange-contrast);
   font-size: 12px;
   font-weight: 760;
   letter-spacing: 0.08em;
@@ -626,7 +626,7 @@
 
 .admin-card:hover {
   transform: translateY(-1px);
-  border-color: var(--orange);
+  border-color: var(--orange-focus);
   color: var(--navy);
   box-shadow: 0 8px 22px rgba(10, 30, 54, 0.08);
 }
@@ -657,7 +657,7 @@
 }
 
 .admin-card:hover .admin-card-action {
-  border-color: var(--orange);
+  border-color: var(--orange-focus);
   color: var(--navy);
 }
 
@@ -724,7 +724,7 @@
 .admin-checkbox input {
   width: 18px;
   height: 18px;
-  accent-color: var(--orange);
+  accent-color: var(--orange-focus);
 }
 
 .admin-image-grid {

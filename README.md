@@ -11,7 +11,7 @@ Webová prezentace a redakční systém společnosti TAWNY TRADING s.r.o.
 
 PHP 8.1 je minimální kompatibilní verze, nikoli doporučení pro nasazení. Používejte podporovanou verzi PHP s aktuálními bezpečnostními opravami.
 
-HTML sanitizace obsahu GDPR vyžaduje PHP rozšíření `dom` (Composer jeho dostupnost ověří při instalaci). Editor GDPR načítá TinyMCE 6.8.3 a český překlad z jsDelivr, takže jeho používání vyžaduje přístup administrátora k této CDN.
+HTML sanitizace obsahu GDPR vyžaduje PHP rozšíření `dom` (Composer jeho dostupnost ověří při instalaci). Editor GDPR načítá TinyMCE 6.8.3, jeho runtime skripty a český překlad z jsDelivr s ověřením Subresource Integrity (SRI); pro jeho používání je nutný přístup administrátora k této CDN.
 
 ## Funkce
 

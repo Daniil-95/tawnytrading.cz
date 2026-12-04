@@ -68,7 +68,7 @@
 }
 
 .site-navigation nav a:hover {
-  color: var(--orange);
+  color: var(--orange-contrast);
 }
 
 .site-navigation nav a.admin-access {
@@ -84,8 +84,8 @@
 }
 
 .site-navigation nav a.admin-access:hover {
-  border-color: var(--orange);
-  color: var(--orange);
+  border-color: var(--orange-focus);
+  color: var(--orange-contrast);
 }
 
 .admin-access svg {
@@ -212,7 +212,7 @@
 
 .admin-site-navigation nav a:hover,
 .admin-site-navigation nav form button:hover {
-  color: var(--orange);
+  color: var(--orange-contrast);
   background: var(--paper);
 }
 

@@ -44,7 +44,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--orange-focus);
   outline-offset: 4px;
 }
 
@@ -120,15 +120,15 @@ button {
 }
 
 .button--primary {
-  border-color: var(--orange);
+  border-color: var(--orange-contrast);
   color: var(--white);
-  background: var(--orange);
+  background: var(--orange-contrast);
 }
 
 .button--primary:hover {
-  border-color: #e85f00;
+  border-color: #a63e00;
   color: var(--white);
-  background: #e85f00;
+  background: #a63e00;
 }
 
 .button--outline {

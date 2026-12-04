@@ -34,12 +34,21 @@
 {/block}
 
 {block scripts}
-<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/tinymce.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/tinymce.min.js" integrity="sha384-1Miaw0hyo/w0cd9ZHUnc7Z8ACgtO+lphAEziGNW4z2C1h3nJfMVVEWA5MI031P+X" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce-i18n@26.11.2/langs6/cs.js" integrity="sha384-BlVXI5pf3jhNzfT6cGDg7fmSstYr23+onrFwZjVImk1zYFCgtF2biQC0DJempc80" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/icons/default/icons.min.js" integrity="sha384-2bUb6AbyCGNDI9dMI0U0Y4Ypw/qi8VbFId7HsM7LYpuBMJUa/swBW8oztoBfmMea" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/models/dom/model.min.js" integrity="sha384-NWMx/5Im/phS4L95y0MEqYqj/RrAKNsz76CXWSETS7CKmwMku+4SIq++tHHlblR7" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/themes/silver/theme.min.js" integrity="sha384-v86tg/RZS0Mf2mdrtZx3wcNDsLZLoDZibYb7HDrpuZt0C9IfTn6K4DnSjweug2J3" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/link/plugin.min.js" integrity="sha384-d5rZS9drsucxja0Ptj+v2+gUxxZovA2im5j03xA+fT0Odkz1qLAFLSHM7slMcqNg" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/image/plugin.min.js" integrity="sha384-lxsyOBjp+M2ExseXCBP9w8oQYQW3dgT5wkBKkAmArq0URLeaR4SIaiux9QSXyEar" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/lists/plugin.min.js" integrity="sha384-WWFebRLdk3hkIg4WIPYbIL7h3sJ7lXp3dQd6y+RImOSXFaMx8QALNc38n0y/LoYG" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/code/plugin.min.js" integrity="sha384-OR/yT3DixDvoUDnjto4ZBx10xr4FUVZ3cZjcaRgHhNaDJ2fHw6uaIN3ovQD5UBjI" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/table/plugin.min.js" integrity="sha384-gV+jNPPDzWptpWhTsLGr83Xfh4z/5wFC3i4I4gE54RDnylwTJT6nlyeJsvBolj2V" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@6.8.3/plugins/media/plugin.min.js" integrity="sha384-Mt4fL5aRbJbDx2wC+2u1lSjRWRmkQlmDvnJYBrh8SuFwe315i3+PCkVG+1eibY+L" crossorigin="anonymous"></script>
 <script>
 	tinymce.init({
 		selector: '#gdpr-content-editor',
 		language: 'cs',
-		language_url: 'https://cdn.jsdelivr.net/npm/tinymce-i18n@26.11.2/langs6/cs.js',
 		height: 400,
 		plugins: 'link image lists code table media',
 		toolbar: 'undo redo | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | code',

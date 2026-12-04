@@ -9,6 +9,7 @@ document.addEventListener('click', (event) => {
 		const navigation = navigationToggle.closest('.site-navigation');
 		const isOpen = navigation.classList.toggle('is-open');
 		navigationToggle.setAttribute('aria-expanded', String(isOpen));
+		navigationToggle.setAttribute('aria-label', isOpen ? 'Zavřít navigaci' : 'Otevřít navigaci');
 	}
 
 	if (event.target.closest('.admin-sidebar-toggle')) {
@@ -16,7 +17,7 @@ document.addEventListener('click', (event) => {
 	}
 
 	if (event.target.closest('.admin-sidebar-backdrop')) {
-		closeAdminSidebar();
+		closeAdminSidebar(true);
 	}
 
 	const passwordToggle = event.target.closest('.password-toggle');
@@ -44,6 +45,26 @@ document.addEventListener('keydown', (event) => {
 		closeNavigation(true);
 		closeAdminSidebar(true);
 	}
+
+	if (event.key === 'Tab') {
+		const sidebar = document.querySelector('.admin-sidebar.is-open');
+		const toggle = document.querySelector('.admin-sidebar-toggle');
+		if (!sidebar || !toggle) {
+			return;
+		}
+
+		const focusable = [toggle, ...sidebar.querySelectorAll('a[href], button:not([disabled])')];
+		const currentIndex = focusable.indexOf(document.activeElement);
+		const target = event.shiftKey ? focusable[focusable.length - 1] : focusable[0];
+		if (
+			currentIndex === -1
+			|| (event.shiftKey && currentIndex === 0)
+			|| (!event.shiftKey && currentIndex === focusable.length - 1)
+		) {
+			event.preventDefault();
+			target.focus();
+		}
+	}
 });
 
 function toggleAdminSidebar() {
@@ -57,9 +78,21 @@ function toggleAdminSidebar() {
 	const isOpen = sidebar.classList.toggle('is-open');
 	backdrop.classList.toggle('is-visible', isOpen);
 	document.body.classList.toggle('admin-sidebar-open', isOpen);
+	const adminMain = document.querySelector('.admin-main');
+	if (adminMain) {
+		adminMain.inert = isOpen;
+	}
 	toggle.classList.toggle('is-open', isOpen);
 	toggle.setAttribute('aria-expanded', String(isOpen));
 	toggle.setAttribute('aria-label', isOpen ? 'Zavřít navigaci administrace' : 'Otevřít navigaci administrace');
+	if (isOpen) {
+		const firstLink = sidebar.querySelector('.admin-sidebar-nav a');
+		if (firstLink) {
+			firstLink.focus();
+		}
+	} else {
+		toggle.focus();
+	}
 }
 
 function closeAdminSidebar(returnFocus = false) {
@@ -74,6 +107,10 @@ function closeAdminSidebar(returnFocus = false) {
 		backdrop.classList.remove('is-visible');
 	}
 	document.body.classList.remove('admin-sidebar-open');
+	const adminMain = document.querySelector('.admin-main');
+	if (adminMain) {
+		adminMain.inert = false;
+	}
 	const toggle = document.querySelector('.admin-sidebar-toggle');
 	if (toggle) {
 		toggle.classList.remove('is-open');
@@ -94,6 +131,7 @@ function closeNavigation(returnFocus = false) {
 	navigation.classList.remove('is-open');
 	const toggle = navigation.querySelector('.navigation-toggle');
 	toggle.setAttribute('aria-expanded', 'false');
+	toggle.setAttribute('aria-label', 'Otevřít navigaci');
 	if (returnFocus) {
 		toggle.focus();
 	}
