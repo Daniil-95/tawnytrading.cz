@@ -16,6 +16,7 @@
 	<meta property="og:url" content="{$canonicalUrl}">
 	<link rel="icon" href="{$basePath}/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="{$basePath}/assets/css/site.css?v={$assetVersions['css']}">
+	{if !$isAdmin}<link rel="stylesheet" href="{$basePath}/assets/vendor/photoswipe/photoswipe.css">{/if}
 	<script src="{$basePath}/assets/js/site.js?v={$assetVersions['js']}" defer></script>
 	<title>{$pageTitle}</title>
 </head>
@@ -125,7 +126,10 @@
 					<a class="footer-gdpr" href="{$basePath}/ochrana-osobnich-udaju/">Ochrana osobních údajů (GDPR)</a>
 				{/if}
 			</div>
-			{if !$isAdmin}<p class="cookie-note">{$content['footer.cookie_note']}</p>{/if}
+			{if !$isAdmin}
+				<p class="cookie-note">{$content['footer.cookie_note']}</p>
+				<p class="footer-copyright">© {=date('Y')} TAWNY TRADING s.r.o.</p>
+			{/if}
 		</footer>
 	{/if}
 	{block scripts}{/block}

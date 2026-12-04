@@ -36,6 +36,13 @@ document.addEventListener('click', (event) => {
 		closeAdminSidebar(true);
 	}
 
+	const carouselControl = event.target.closest('.work-carousel__button[data-carousel-direction]');
+	if (carouselControl) {
+		const carousel = carouselControl.closest('[data-work-carousel]');
+		const currentIndex = Number(carousel.dataset.carouselIndex || 0);
+		updateWorkCarousel(carousel, currentIndex + Number(carouselControl.dataset.carouselDirection));
+	}
+
 	const passwordToggle = event.target.closest('.password-toggle');
 	if (passwordToggle) {
 		const passwordInput = document.getElementById(passwordToggle.getAttribute('aria-controls'));
@@ -177,6 +184,287 @@ function closeNavigation(returnFocus = false) {
 	}
 }
 
+function initializeAnimatedDetails() {
+	document.querySelectorAll('.service-details, .reference-more').forEach((details) => {
+		const summary = details.querySelector('summary');
+		const panel = details.querySelector('.service-details__panel, .reference-more__panel');
+		if (!summary || !panel) {
+			return;
+		}
+
+		summary.addEventListener('click', (event) => {
+			event.preventDefault();
+			if (details.dataset.animating === 'true') {
+				return;
+			}
+
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				details.open = !details.open;
+				panel.style.height = '';
+				return;
+			}
+
+			details.dataset.animating = 'true';
+			if (!details.open) {
+				details.open = true;
+				panel.style.height = '0px';
+				panel.getBoundingClientRect();
+				requestAnimationFrame(() => {
+					panel.style.height = `${panel.scrollHeight}px`;
+				});
+			} else {
+				panel.style.height = `${panel.scrollHeight}px`;
+				panel.getBoundingClientRect();
+				requestAnimationFrame(() => {
+					panel.style.height = '0px';
+				});
+			}
+		});
+
+		panel.addEventListener('transitionend', (event) => {
+			if (event.propertyName !== 'height' || details.dataset.animating !== 'true') {
+				return;
+			}
+
+			if (details.open && panel.style.height !== '0px') {
+				panel.style.height = 'auto';
+			} else if (details.open) {
+				details.open = false;
+				panel.style.height = '';
+			}
+			delete details.dataset.animating;
+		});
+	});
+}
+
+function updateWorkCarousel(carousel, index, animate = true) {
+	const track = carousel.querySelector('[data-carousel-track]');
+	const viewport = carousel.querySelector('.work-carousel__viewport');
+	const slides = Array.from(track.querySelectorAll('.work-carousel__slide:not([data-carousel-clone])'));
+	if (slides.length === 0) {
+		return;
+	}
+
+	const currentIndex = Number(carousel.dataset.carouselIndex || 0);
+	const nextIndex = ((index % slides.length) + slides.length) % slides.length;
+	let position = slides.length > 1 ? nextIndex + 1 : nextIndex;
+	if (slides.length > 1 && index < 0 && currentIndex === 0) {
+		position = 0;
+	} else if (slides.length > 1 && index >= slides.length && currentIndex === slides.length - 1) {
+		position = slides.length + 1;
+	}
+
+	const trackTransition = track.style.transition;
+	if (!animate) {
+		track.style.transition = 'none';
+	}
+	carousel.dataset.carouselIndex = String(nextIndex);
+	carousel.dataset.carouselPosition = String(position);
+	const activeSlide = track.children[position];
+	const offset = activeSlide.offsetLeft - (viewport.clientWidth - activeSlide.offsetWidth) / 2;
+	track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+	carousel.querySelectorAll('[data-carousel-direction]').forEach((button) => {
+		button.disabled = slides.length < 2;
+	});
+
+	if (!animate) {
+		track.getBoundingClientRect();
+		track.style.transition = trackTransition;
+	}
+}
+
+function initializeWorkCarouselGestures(carousel) {
+	const viewport = carousel.querySelector('.work-carousel__viewport');
+	const track = carousel.querySelector('[data-carousel-track]');
+	let activePointerId = null;
+	let startX = 0;
+	let startY = 0;
+	let startTranslationX = 0;
+	let previousTransition = '';
+	let isDragging = false;
+	let suppressClick = false;
+
+	viewport.addEventListener('pointerdown', (event) => {
+		if (!event.isPrimary || event.button !== 0 || event.target.closest('.work-carousel__button')) {
+			return;
+		}
+
+		activePointerId = event.pointerId;
+		startX = event.clientX;
+		startY = event.clientY;
+		isDragging = false;
+	});
+
+	viewport.addEventListener('pointermove', (event) => {
+		if (event.pointerId !== activePointerId) {
+			return;
+		}
+
+		const deltaX = event.clientX - startX;
+		const deltaY = event.clientY - startY;
+		if (!isDragging) {
+			if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+				return;
+			}
+
+			const transform = window.getComputedStyle(track).transform;
+			startTranslationX = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
+			previousTransition = track.style.transition;
+			track.style.transition = 'none';
+			isDragging = true;
+			viewport.classList.add('is-dragging');
+			track.getBoundingClientRect();
+			viewport.setPointerCapture(event.pointerId);
+		}
+
+		event.preventDefault();
+		track.style.transform = `translate3d(${startTranslationX + deltaX}px, 0, 0)`;
+	}, { passive: false });
+
+	const finishDrag = (event, shouldAdvance) => {
+		if (event.pointerId !== activePointerId) {
+			return;
+		}
+
+		if (isDragging) {
+			const deltaX = event.clientX - startX;
+			event.preventDefault();
+			suppressClick = true;
+			window.setTimeout(() => {
+				suppressClick = false;
+			}, 0);
+			viewport.classList.remove('is-dragging');
+			track.getBoundingClientRect();
+			track.style.transition = previousTransition;
+
+			const currentIndex = Number(carousel.dataset.carouselIndex || 0);
+			if (shouldAdvance && Math.abs(deltaX) > Math.max(40, viewport.clientWidth * 0.1)) {
+				updateWorkCarousel(carousel, currentIndex + (deltaX < 0 ? 1 : -1));
+			} else {
+				updateWorkCarousel(carousel, currentIndex);
+			}
+		}
+
+		activePointerId = null;
+		isDragging = false;
+	};
+
+	viewport.addEventListener('pointerup', (event) => finishDrag(event, true));
+	viewport.addEventListener('pointercancel', (event) => finishDrag(event, false));
+	viewport.addEventListener('click', (event) => {
+		if (!suppressClick) {
+			return;
+		}
+
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		suppressClick = false;
+	}, true);
+}
+
+function initializeWorkCarouselAutoplay(carousel, slideCount) {
+	let timer = null;
+	let isHovered = false;
+	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	const pause = () => {
+		if (timer !== null) {
+			window.clearTimeout(timer);
+			timer = null;
+		}
+	};
+
+	const resume = () => {
+		pause();
+		if (
+			slideCount < 2
+			|| motionPreference.matches
+			|| document.hidden
+			|| isHovered
+			|| carousel.contains(document.activeElement)
+		) {
+			return;
+		}
+
+		timer = window.setTimeout(() => {
+			updateWorkCarousel(carousel, Number(carousel.dataset.carouselIndex || 0) + 1);
+			resume();
+		}, 5000);
+	};
+
+	carousel.addEventListener('pointerenter', () => {
+		isHovered = true;
+		pause();
+	});
+	carousel.addEventListener('pointerleave', () => {
+		isHovered = false;
+		resume();
+	});
+	carousel.addEventListener('focusin', pause);
+	carousel.addEventListener('focusout', () => window.setTimeout(resume, 0));
+	document.addEventListener('visibilitychange', resume);
+	motionPreference.addEventListener('change', resume);
+	resume();
+
+	return { pause, resume };
+}
+
+function initializeWorkCarouselLightbox(carousel, autoplay) {
+	const gallery = carousel.querySelector('[data-carousel-gallery]');
+	import('../vendor/photoswipe/photoswipe-lightbox.esm.min.js').then(({ default: PhotoSwipeLightbox }) => {
+		const lightbox = new PhotoSwipeLightbox({
+			gallery,
+			children: 'a',
+			pswpModule: () => import('../vendor/photoswipe/photoswipe.esm.min.js'),
+		});
+		lightbox.on('beforeOpen', autoplay.pause);
+		lightbox.on('close', autoplay.resume);
+		lightbox.init();
+	});
+}
+
+function initializeWorkCarousels() {
+	document.querySelectorAll('[data-work-carousel]').forEach((carousel) => {
+		const track = carousel.querySelector('[data-carousel-track]');
+		const slides = Array.from(track.querySelectorAll('.work-carousel__slide'));
+		if (slides.length > 1) {
+			const firstClone = slides[0].cloneNode(true);
+			const lastClone = slides[slides.length - 1].cloneNode(true);
+			[firstClone, lastClone].forEach((clone) => {
+				clone.dataset.carouselClone = 'true';
+				clone.setAttribute('aria-hidden', 'true');
+				clone.setAttribute('inert', '');
+				clone.querySelectorAll('a').forEach((link) => link.replaceWith(...link.childNodes));
+			});
+			track.append(firstClone);
+			track.prepend(lastClone);
+		}
+
+		track.addEventListener('transitionend', (event) => {
+			if (event.target !== track || event.propertyName !== 'transform') {
+				return;
+			}
+
+			const position = Number(carousel.dataset.carouselPosition);
+			if (position === 0) {
+				updateWorkCarousel(carousel, slides.length - 1, false);
+			} else if (position === slides.length + 1) {
+				updateWorkCarousel(carousel, 0, false);
+			}
+		});
+		updateWorkCarousel(carousel, 0, false);
+		initializeWorkCarouselGestures(carousel);
+		const autoplay = initializeWorkCarouselAutoplay(carousel, slides.length);
+		initializeWorkCarouselLightbox(carousel, autoplay);
+	});
+}
+
+function updateWorkCarousels() {
+	document.querySelectorAll('[data-work-carousel]').forEach((carousel) => {
+		updateWorkCarousel(carousel, Number(carousel.dataset.carouselIndex || 0), false);
+	});
+}
+
 function updateAdminSidebarCurrentLink() {
 	const links = document.querySelectorAll('.admin-sidebar-nav .admin-sidebar-link[href]');
 	if (links.length === 0) {
@@ -224,6 +512,7 @@ function updateAdminSidebarCurrentLink() {
 updateAdminSidebarCurrentLink();
 window.addEventListener('hashchange', updateAdminSidebarCurrentLink);
 window.addEventListener('resize', () => {
+	updateWorkCarousels();
 	if (window.matchMedia('(min-width: 901px)').matches) {
 		closeNavigation();
 		const publicNavigation = document.querySelector('.site-navigation nav');
@@ -237,3 +526,6 @@ window.addEventListener('resize', () => {
 		}
 	}
 });
+
+initializeAnimatedDetails();
+initializeWorkCarousels();

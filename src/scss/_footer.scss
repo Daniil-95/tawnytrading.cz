@@ -1,5 +1,5 @@
 .site-footer {
-  padding: 24px max(var(--gutter), calc((100vw - var(--content-width)) / 2)) 18px;
+  padding: 20px max(var(--gutter), calc((100vw - var(--content-width)) / 2)) 14px;
   color: var(--white);
   background: var(--navy-deep);
 }
@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 22px;
-  padding-bottom: 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.38);
 }
 
@@ -41,8 +41,15 @@
   font-weight: 600;
 }
 
+.footer-copyright {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  text-align: center;
+}
+
 .cookie-note {
-  margin: 13px 0 0;
+  margin: 11px 0 0;
   color: rgba(255, 255, 255, 0.9);
   font-size: 12px;
   text-align: center;
