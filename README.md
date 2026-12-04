@@ -46,7 +46,7 @@ composer assets:css
 php -S 127.0.0.1:8000 -t www
 ```
 
-1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`. Tento soubor je ignorován Gitem; do repozitáře patří pouze vzor `local.neon.example`.
+1. Doplňte připojení k databázi v lokálním souboru `app/config/local.neon`. Tento soubor je ignorován Gitem; do repozitáře patří pouze vzor `local.neon.example`. Pro WAMP použijte adresu `127.0.0.1`, která se vyhne pomalému překladu názvu `localhost` v některých místních konfiguracích.
 2. Do prázdné databáze importujte `database/schema.sql`, poté jednou `database/seed.sql`. Seed obsahuje pouze 190 referencí; opakovaný import vytvoří jejich duplicity.
 3. Spusťte `php bin\initialize-site.php`. Tento příkaz doplní výchozí texty, navigaci, sekce GDPR a připraví varianty fotografií. Nepřepisuje uložené texty; navigaci a GDPR vloží, pokud jsou jejich tabulky prázdné. Již vložené reference nepřidává znovu.
 4. Pro lokální WAMP spusťte v PowerShellu `.\bin\create-first-admin-local.ps1`; heslo zadáte skrytě a skript sám vybere PHP s `pdo_mysql`. Na hostingu bez přístupu k příkazové řádce použijte jednorázovou webovou stránku popsanou níže.
@@ -80,6 +80,8 @@ Výchozí přihlašovací jméno ani heslo aplikace nemá; hesla se ukládají p
 ## Nasazení
 
 Nastavte kořen webu (document root) výhradně na `www/`. Lokální konfiguraci, přístupové údaje a databázové zálohy uchovávejte mimo Git. Před nasazením nastavte databázi a PHP runtime s aktuálními bezpečnostními opravami. Aktualizaci verze PHP ověřte proti požadavkům hostingu.
+
+Veřejné CSS a JavaScript mají verzi odvozenou od času změny souboru a mohou se proto bezpečně dlouhodobě cachovat. Apache komprimuje textové odpovědi a cachuje obrázky, pokud hosting povoluje moduly `mod_deflate`, `mod_expires` a `mod_headers`; HTML zůstává dynamické, aby se změny obsahu projevily ihned.
 
 ## Autor
 

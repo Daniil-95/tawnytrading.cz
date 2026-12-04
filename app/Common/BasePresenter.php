@@ -6,6 +6,7 @@ namespace App\Common;
 use LogicException;
 use Nette\Application\UI\Presenter;
 use Nette\Http\SessionSection;
+use RuntimeException;
 
 abstract class BasePresenter extends Presenter
 {
@@ -29,6 +30,15 @@ abstract class BasePresenter extends Presenter
 
 		$this->template->content ??= $content;
 		$this->template->navigation ??= $navigation;
+		$assetVersions = [];
+		foreach (['css' => 'site.css', 'js' => 'site.js'] as $type => $filename) {
+			$modifiedAt = filemtime(APP_ROOT . '/www/assets/' . $type . '/' . $filename);
+			if ($modifiedAt === false) {
+				throw new RuntimeException(sprintf('The public %s asset is unavailable.', $type));
+			}
+			$assetVersions[$type] = $modifiedAt;
+		}
+		$this->template->assetVersions = $assetVersions;
 		$this->template->phoneHref ??= 'tel:' . preg_replace('/[^0-9+]/', '', $content['contact.phone']);
 		$this->template->searchConsoleVerification ??= '';
 		$this->template->isAdmin ??= $isAdmin;
