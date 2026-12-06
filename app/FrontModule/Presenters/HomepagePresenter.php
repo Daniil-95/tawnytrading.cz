@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\FrontModule\Presenters;
 
 use App\Common\BasePresenter;
+use App\Model\GalleryRepository;
 use App\Model\NavigationRepository;
 use App\Model\ReferenceRepository;
 use App\Model\ResponsiveImageManager;
@@ -16,6 +17,7 @@ final class HomepagePresenter extends BasePresenter
 		private readonly SiteContentRepository $siteContent,
 		private readonly NavigationRepository $navigation,
 		private readonly ResponsiveImageManager $images,
+		private readonly GalleryRepository $gallery,
 	) {
 		parent::__construct();
 	}
@@ -49,45 +51,10 @@ final class HomepagePresenter extends BasePresenter
 			$path = $content['home.image.' . $key];
 			$this->template->imageSources[$key] = $this->images->sourceSet($path);
 		}
-		$this->template->workGalleryPhotos = [
-			[
-				'path' => $content['home.image.hero_main'],
-				'srcset' => $this->template->imageSources['hero_main'],
-				'width' => 1800,
-				'height' => 810,
-				'alt' => 'Venkovní měření hluku v terénu',
-			],
-			[
-				'path' => $content['home.image.hero_equipment'],
-				'srcset' => $this->template->imageSources['hero_equipment'],
-				'width' => 1800,
-				'height' => 811,
-				'alt' => 'Měřicí přístroj připravený k práci',
-			],
-			[
-				'path' => $content['home.image.hero_room'],
-				'srcset' => $this->template->imageSources['hero_room'],
-				'width' => 1800,
-				'height' => 1350,
-				'alt' => 'Akustické měření v interiéru',
-			],
-			[
-				'path' => $content['home.image.about'],
-				'srcset' => $this->template->imageSources['about'],
-				'width' => 1800,
-				'height' => 811,
-				'alt' => 'Měření hluku v okolí budovy',
-			],
-		];
-		$this->template->stockImagePaths = [
-			'hero_main' => 'assets/images/stock-office-facade-mono.jpg',
-			'hero_equipment' => 'assets/images/stock-cooling-towers.jpg',
-			'hero_room' => 'assets/images/stock-glass-facade-clouds.jpg',
-			'about' => 'assets/images/stock-building-facade.jpg',
-		];
-		$this->template->stockImageSources = [];
-		foreach ($this->template->stockImagePaths as $key => $path) {
-			$this->template->stockImageSources[$key] = $this->images->sourceSet($path);
+		$this->template->workGalleryPhotos = [];
+		foreach ($this->gallery->all($content) as $photo) {
+			$photo['srcset'] = $this->images->sourceSet($photo['path']);
+			$this->template->workGalleryPhotos[] = $photo;
 		}
 		$this->template->phoneHref = 'tel:' . preg_replace('/[^0-9+]/', '', $content['contact.phone']);
 		$this->template->searchConsoleVerification = $content['seo.search_console_verification'];

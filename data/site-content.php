@@ -46,6 +46,7 @@ return [
 	'home.image.hero_equipment' => 'assets/images/measurement-meter-outdoor.jpg',
 	'home.image.hero_room' => 'assets/images/measurement-room.jpg',
 	'home.image.about' => 'assets/images/about-roadside.jpg',
+	'home.gallery' => '[]',
 	'contact.person' => 'Jaroslav Konopa – jednatel',
 	'contact.phone' => '+420 777 300 131',
 	'contact.email' => 'info@tawnytrading.cz',

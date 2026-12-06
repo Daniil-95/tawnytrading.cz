@@ -18,13 +18,13 @@
 
 			<div class="hero-gallery" aria-label="Fotografie z akustických měření">
 				<figure class="hero-photo hero-photo--main">
-					<img src="{$basePath}/{$stockImagePaths['hero_main']}" {if $stockImageSources['hero_main'] !== ''}srcset="{$stockImageSources['hero_main']}"{/if} sizes="(max-width: 820px) 100vw, 52vw" width="1600" height="2400" alt="Fasáda moderní kancelářské budovy z černobílého snímku" fetchpriority="high">
+					<img src="{$basePath}/{$content['home.image.hero_main']}" {if $imageSources['hero_main'] !== ''}srcset="{$imageSources['hero_main']}"{/if} sizes="(max-width: 820px) 100vw, 52vw" width="1600" height="2400" alt="Venkovní měření hluku v terénu" fetchpriority="high">
 				</figure>
 				<figure class="hero-photo hero-photo--equipment">
-					<img src="{$basePath}/{$stockImagePaths['hero_equipment']}" {if $stockImageSources['hero_equipment'] !== ''}srcset="{$stockImageSources['hero_equipment']}"{/if} sizes="(max-width: 820px) 50vw, 20vw" width="1800" height="2400" alt="Technické chladicí jednotky na střeše budovy" loading="lazy">
+					<img src="{$basePath}/{$content['home.image.hero_equipment']}" {if $imageSources['hero_equipment'] !== ''}srcset="{$imageSources['hero_equipment']}"{/if} sizes="(max-width: 820px) 50vw, 20vw" width="1800" height="2400" alt="Měřicí přístroj připravený k práci" loading="lazy">
 				</figure>
 				<figure class="hero-photo hero-photo--room">
-					<img src="{$basePath}/{$stockImagePaths['hero_room']}" {if $stockImageSources['hero_room'] !== ''}srcset="{$stockImageSources['hero_room']}"{/if} sizes="(max-width: 820px) 50vw, 20vw" width="1800" height="2400" alt="Modrá skleněná fasáda odrážející oblohu" loading="lazy">
+					<img src="{$basePath}/{$content['home.image.hero_room']}" {if $imageSources['hero_room'] !== ''}srcset="{$imageSources['hero_room']}"{/if} sizes="(max-width: 820px) 50vw, 20vw" width="1800" height="2400" alt="Akustické měření v interiéru" loading="lazy">
 				</figure>
 			</div>
 		</div>
@@ -60,7 +60,7 @@
 	</section>
 
 	<section class="about" id="o-spolecnosti" aria-labelledby="about-title">
-		<div class="about-image"><img src="{$basePath}/{$stockImagePaths['about']}" {if $stockImageSources['about'] !== ''}srcset="{$stockImageSources['about']}"{/if} sizes="(max-width: 820px) 100vw, 59vw" width="1200" height="800" loading="lazy" alt="Geometrická fasáda moderní budovy"></div>
+	<div class="about-image"><img src="{$basePath}/{$content['home.image.about']}" {if $imageSources['about'] !== ''}srcset="{$imageSources['about']}"{/if} sizes="(max-width: 820px) 100vw, 59vw" width="1200" height="800" loading="lazy" alt="Měření hluku v okolí budovy"></div>
 		<div class="about-copy">
 			<div class="section-heading"><h2 id="about-title">{$content['home.about.title']}</h2><span class="accent-line" aria-hidden="true"></span></div>
 			<p>{$content['home.about.text']}</p>
@@ -94,7 +94,7 @@
 		</div>
 	</section>
 
-	<section class="work-gallery section" id="fotogalerie" aria-labelledby="work-gallery-title">
+	{if $workGalleryPhotos !== []}<section class="work-gallery section" id="fotogalerie" aria-labelledby="work-gallery-title">
 		<div class="content-wrap">
 			<div class="section-heading"><h2 id="work-gallery-title">Z našich měření</h2><span class="accent-line" aria-hidden="true"></span></div>
 			<div class="work-carousel" data-work-carousel role="region" aria-roledescription="karusel" aria-label="Fotografie z míst měření">
@@ -108,14 +108,10 @@
 							</figure>
 						{/foreach}
 					</div>
-					<div class="work-carousel__controls" role="group" aria-label="Ovládání galerie fotografií">
-						<button class="work-carousel__button" type="button" data-carousel-direction="-1" aria-label="Předchozí fotografie"><span aria-hidden="true">←</span></button>
-						<button class="work-carousel__button" type="button" data-carousel-direction="1" aria-label="Další fotografie"><span aria-hidden="true">→</span></button>
-					</div>
 				</div>
 			</div>
 		</div>
-	</section>
+	</section>{/if}
 
 	<section class="contact" id="kontakt" aria-labelledby="contact-title">
 		<div class="contact-dark">

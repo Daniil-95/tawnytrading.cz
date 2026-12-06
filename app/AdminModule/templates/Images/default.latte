@@ -2,22 +2,62 @@
 <main id="main" class="admin-page">
 	<div class="admin-editor">
 		<div class="admin-heading"><div><span class="eyebrow">Média</span><h1>Fotografie</h1><p>JPG, PNG nebo WebP, nejvýše 8 MB a 20 megapixelů. Obrázky se převedou na optimalizovaný JPG ve variantách pro různé šířky obrazovek.</p></div></div>
-		<div class="admin-image-grid">
-			{foreach $images as $image}
-				<section class="admin-panel admin-image-card" aria-label="{$image['label']}">
-					<h2>{$image['label']}</h2>
-					<img src="{$basePath}/{$image['path']}"{if $image['srcset'] !== ''} srcset="{$image['srcset']}" sizes="(max-width: 700px) 100vw, 45vw"{/if} alt="Aktuální fotografie — {$image['label']}" loading="lazy">
-					<p class="admin-image-path">{$image['path']}</p>
-					<form method="post" action="{$basePath}/admin/fotografie/" enctype="multipart/form-data" class="admin-form">
-						<input type="hidden" name="csrf" value="{$csrfToken}">
-						<input type="hidden" name="slot" value="{$image['slot']}">
-						<label for="upload-{$image['slot']}">Nahradit fotografii</label>
-						<input id="upload-{$image['slot']}" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
-						<button class="button button--primary" type="submit">Nahrát a optimalizovat</button>
-					</form>
-				</section>
-			{/foreach}
-		</div>
+
+		<section aria-labelledby="fixed-images-title">
+			<div class="admin-content-heading"><h2 id="fixed-images-title">Fotografie na hlavní stránce</h2><p>Tyto čtyři fotografie se zobrazují v hero sekci a v části O společnosti. Lze je pouze nahradit, nikoli smazat.</p></div>
+			<div class="admin-image-grid">
+				{foreach $images as $image}
+					<section class="admin-panel admin-image-card" aria-label="{$image['label']}">
+						<h2>{$image['label']}</h2>
+						<img src="{$basePath}/{$image['path']}"{if $image['srcset'] !== ''} srcset="{$image['srcset']}" sizes="(max-width: 700px) 100vw, 45vw"{/if} alt="Aktuální fotografie — {$image['label']}" loading="lazy">
+						<p class="admin-image-path">{$image['path']}</p>
+						<form method="post" action="{$basePath}/admin/fotografie/" enctype="multipart/form-data" class="admin-form">
+							<input type="hidden" name="csrf" value="{$csrfToken}">
+							<input type="hidden" name="operation" value="replace">
+							<input type="hidden" name="slot" value="{$image['slot']}">
+							<label for="upload-{$image['slot']}">Nahrát novou fotografii</label>
+							<input id="upload-{$image['slot']}" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+							<button class="button button--primary" type="submit">Nahrát</button>
+						</form>
+					</section>
+				{/foreach}
+			</div>
+		</section>
+
+		<section class="admin-gallery-section" aria-labelledby="gallery-title">
+			<div class="admin-content-heading"><h2 id="gallery-title">Galerie fotografií</h2><p>Fotografie z této části se zobrazují v karuselu „Z našich měření“.</p></div>
+			<section class="admin-panel admin-gallery-upload" aria-labelledby="gallery-upload-title">
+				<h2 id="gallery-upload-title">Přidat fotografii do galerie</h2>
+				<p class="admin-field-help">Nová fotografie se zobrazí v karuselu na hlavní stránce.</p>
+				<form method="post" action="{$basePath}/admin/fotografie/" enctype="multipart/form-data" class="admin-form admin-form--gallery-upload">
+					<input type="hidden" name="csrf" value="{$csrfToken}">
+					<input type="hidden" name="operation" value="add_gallery">
+					<label for="gallery-upload">Fotografie</label>
+					<input id="gallery-upload" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+					<label for="gallery-alt">Popis fotografie (volitelné)</label>
+					<input id="gallery-alt" type="text" name="alt" maxlength="255" placeholder="Fotografie z měření">
+					<button class="button button--primary" type="submit">Nahrát</button>
+				</form>
+			</section>
+			{if $gallery === []}
+				<div class="admin-panel"><p class="admin-field-help">Galerie je prázdná. Přidejte první fotografii pomocí formuláře výše.</p></div>
+			{else}
+				<div class="admin-image-grid admin-gallery-grid">
+					{foreach $gallery as $photo}
+						<article class="admin-panel admin-image-card admin-gallery-card">
+							<img src="{$basePath}/{$photo['path']}"{if $photo['srcset'] !== ''} srcset="{$photo['srcset']}" sizes="(max-width: 700px) 100vw, 45vw"{/if} alt="{$photo['alt']}" loading="lazy">
+							<p class="admin-image-path">{$photo['path']}</p>
+							<form method="post" action="{$basePath}/admin/fotografie/" class="admin-gallery-delete" onsubmit="return confirm('Opravdu chcete tuto fotografii smazat?');">
+								<input type="hidden" name="csrf" value="{$csrfToken}">
+								<input type="hidden" name="operation" value="delete_gallery">
+								<input type="hidden" name="id" value="{$photo['id']}">
+								<button class="icon-button icon-button--delete" type="submit">Smazat</button>
+							</form>
+						</article>
+					{/foreach}
+				</div>
+			{/if}
+		</section>
 	</div>
 </main>
 {/block}

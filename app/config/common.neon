@@ -23,3 +23,4 @@ services:
 	adminAuthenticator: App\Security\AdminAuthenticator
 	loginRateLimiter: App\Security\LoginRateLimiter
 	responsiveImageManager: App\Model\ResponsiveImageManager
+	galleryRepository: App\Model\GalleryRepository

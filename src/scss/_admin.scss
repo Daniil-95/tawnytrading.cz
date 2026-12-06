@@ -770,6 +770,38 @@
   overflow-wrap: anywhere;
 }
 
+.admin-gallery-upload {
+  max-width: 100%;
+  margin-bottom: 30px;
+}
+
+.admin-form--gallery-upload {
+  max-width: 620px;
+  margin-top: 18px;
+}
+
+.admin-gallery-section {
+  margin-top: 34px;
+}
+
+.admin-gallery-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-gallery-card .admin-image-path {
+  margin-bottom: 12px;
+}
+
+.admin-gallery-delete {
+  margin-top: auto;
+}
+
+.admin-gallery-delete .icon-button {
+  min-height: 42px;
+  padding: 8px 13px;
+}
+
 .admin-user-list {
   display: grid;
   gap: 12px;

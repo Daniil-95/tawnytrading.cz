@@ -350,6 +350,7 @@
 .work-gallery {
   padding-top: 68px;
   padding-bottom: 76px;
+  overflow: hidden;
   background: var(--white);
 }
 
@@ -360,7 +361,7 @@
 .work-carousel {
   width: 100%;
   max-width: none;
-  margin-inline: auto;
+  margin-left: 0;
 }
 
 .work-carousel__viewport {
@@ -379,17 +380,19 @@
   position: relative;
   display: flex;
   align-items: stretch;
-  gap: 0;
+  gap: 16px;
   transition: transform 480ms cubic-bezier(0.2, 0.75, 0.25, 1);
   will-change: transform;
 }
 
 .work-carousel__slide {
-  flex: 0 0 100%;
+  flex: 0 0 calc((100% - 2 * 16px) / 3);
   aspect-ratio: 16 / 9;
   overflow: hidden;
   margin: 0;
+  border-radius: 8px;
   background: var(--paper);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
 }
 
 .work-carousel__slide a {
@@ -409,46 +412,18 @@
 
 @media (hover: hover) {
   .work-carousel__slide:hover img {
-    transform: scale(1.025);
+    transform: scale(1.04);
   }
 }
 
-.work-carousel__controls {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: clamp(12px, 2vw, 24px);
-  pointer-events: none;
-}
+@media (max-width: 1100px) {
+  .work-carousel__slide {
+    flex-basis: calc((100% - 14px) / 2);
+  }
 
-.work-carousel__button {
-  display: inline-flex;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  border-radius: 50%;
-  color: var(--white);
-  background: rgba(10, 30, 54, 0.72);
-  font-size: 21px;
-  line-height: 1;
-  pointer-events: auto;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.work-carousel__button:hover:not(:disabled) {
-  background: rgba(10, 30, 54, 0.94);
-  transform: scale(1.05);
-}
-
-.work-carousel__button:disabled {
-  opacity: 0.42;
-  cursor: default;
+  .work-carousel__track {
+    gap: 14px;
+  }
 }
 
 @media (max-width: 1100px) {
@@ -655,22 +630,18 @@
   }
 
   .work-carousel__slide {
-    flex-basis: 100%;
-    aspect-ratio: 4 / 3;
-  }
-
-  .work-carousel__button {
-    width: 42px;
-    height: 42px;
-  }
-
-  .work-carousel__controls {
-    padding-inline: 12px;
+    flex-basis: calc((100% - 10px) / 1.35);
   }
 
   .reference-list {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .work-carousel__slide {
+    flex-basis: calc((100% - 10px) / 1.2);
   }
 }
 
@@ -684,7 +655,6 @@
   .reference-more__panel,
   .service-details__chevron,
   .reference-more__chevron,
-  .work-carousel__track,
   .work-carousel__slide img {
     animation: none;
     transition: none;

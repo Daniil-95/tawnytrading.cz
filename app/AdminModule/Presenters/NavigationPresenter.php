@@ -11,6 +11,7 @@ final class NavigationPresenter extends AuthenticatedPresenter
 		'#sluzby' => 'Služby',
 		'#o-spolecnosti' => 'O společnosti',
 		'#reference' => 'Reference',
+		'#fotogalerie' => 'Z našich měření',
 		'#kontakt' => 'Kontakt',
 	];
 

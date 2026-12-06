@@ -17,8 +17,23 @@ final class ResponsiveImageManager
 
 	public function store(FileUpload $upload, string $slot): string
 	{
-		if (!$upload->hasFile() || !$upload->isOk() || !$upload->isImage() || $upload->getSize() > self::MAX_UPLOAD_SIZE) {
-			throw new InvalidArgumentException('Nahrajte platný obrázek JPG, PNG nebo WebP do velikosti 8 MB.');
+		if (!$upload->hasFile()) {
+			throw new InvalidArgumentException('Vyberte obrázek k nahrání.');
+		}
+		if (!$upload->isOk()) {
+			throw new InvalidArgumentException($this->uploadErrorMessage($upload->getError()));
+		}
+		if ($upload->getSize() > self::MAX_UPLOAD_SIZE) {
+			throw new InvalidArgumentException('Soubor je příliš velký. Maximální velikost fotografie je 8 MB.');
+		}
+		if (!function_exists('finfo_open')) {
+			throw new RuntimeException('Na serveru není zapnuté rozšíření PHP Fileinfo potřebné pro kontrolu typu obrázku.');
+		}
+		if (!function_exists('imagecreatefromstring') || !function_exists('imagejpeg')) {
+			throw new RuntimeException('Na serveru není zapnuté rozšíření PHP GD potřebné pro zpracování obrázků.');
+		}
+		if (!$upload->isImage()) {
+			throw new InvalidArgumentException('Nahrajte platný obrázek JPG, PNG nebo WebP.');
 		}
 
 		$temporaryFile = $upload->getTemporaryFile();
@@ -33,10 +48,6 @@ final class ResponsiveImageManager
 			|| $information[0] * $information[1] > self::MAX_PIXELS
 		) {
 			throw new InvalidArgumentException('Soubor není podporovaný obrázek nebo má příliš velké rozměry.');
-		}
-
-		if (!function_exists('imagecreatefromstring') || !function_exists('imagejpeg')) {
-			throw new RuntimeException('Pro zpracování obrázků musí být v PHP zapnuté rozšíření GD.');
 		}
 
 		$bytes = file_get_contents($temporaryFile);
@@ -88,6 +99,17 @@ final class ResponsiveImageManager
 		}
 
 		return 'assets/uploads/' . $filename . '.jpg';
+	}
+
+	private function uploadErrorMessage(int $error): string
+	{
+		return match ($error) {
+			UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Soubor je větší než limit nastavený na serveru. Aktuální limit PHP je nižší než 8 MB.',
+			UPLOAD_ERR_PARTIAL => 'Nahrávání fotografie bylo přerušeno. Zkuste to znovu.',
+			UPLOAD_ERR_NO_TMP_DIR, UPLOAD_ERR_CANT_WRITE => 'Server nemůže dočasně uložit nahraný soubor.',
+			UPLOAD_ERR_EXTENSION => 'Nahrávání fotografie zastavilo rozšíření PHP na serveru.',
+			default => 'Nahrání fotografie se nepodařilo. Zkuste to znovu.',
+		};
 	}
 
 	public function ensureResponsiveVariants(string $relativePath): void
@@ -146,6 +168,43 @@ final class ResponsiveImageManager
 			throw $error;
 		} finally {
 			imagedestroy($source);
+		}
+	}
+
+	/** @return array{width: int, height: int} */
+	public function dimensions(string $relativePath): array
+	{
+		$relativePath = ltrim($relativePath, '/');
+		if (!str_starts_with($relativePath, 'assets/') || str_contains($relativePath, '..')) {
+			throw new InvalidArgumentException('Neplatná cesta ke zdrojové fotografii.');
+		}
+
+		$information = @getimagesize(APP_ROOT . '/www/' . $relativePath);
+		if ($information === false || $information[0] < 1 || $information[1] < 1) {
+			throw new InvalidArgumentException('Uloženou fotografii nelze načíst.');
+		}
+
+		return ['width' => $information[0], 'height' => $information[1]];
+	}
+
+	public function delete(string $relativePath): void
+	{
+		$relativePath = ltrim($relativePath, '/');
+		if (!str_starts_with($relativePath, 'assets/uploads/') || str_contains($relativePath, '..')) {
+			throw new InvalidArgumentException('Lze odstranit pouze nahrané fotografie.');
+		}
+
+		$filename = pathinfo($relativePath, PATHINFO_FILENAME);
+		if (!is_string($filename) || !preg_match('/^[a-z0-9-]+$/', $filename)) {
+			throw new InvalidArgumentException('Neplatná cesta k nahrané fotografii.');
+		}
+
+		$directory = APP_ROOT . '/www/assets/uploads';
+		foreach ([$filename . '.jpg', $filename . '--w480.jpg', $filename . '--w900.jpg'] as $variant) {
+			$path = $directory . '/' . $variant;
+			if (is_file($path) && !unlink($path)) {
+				throw new RuntimeException('Nahranou fotografii nelze odstranit.');
+			}
 		}
 	}
 

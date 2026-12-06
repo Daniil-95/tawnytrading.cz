@@ -36,13 +36,6 @@ document.addEventListener('click', (event) => {
 		closeAdminSidebar(true);
 	}
 
-	const carouselControl = event.target.closest('.work-carousel__button[data-carousel-direction]');
-	if (carouselControl) {
-		const carousel = carouselControl.closest('[data-work-carousel]');
-		const currentIndex = Number(carousel.dataset.carouselIndex || 0);
-		updateWorkCarousel(carousel, currentIndex + Number(carouselControl.dataset.carouselDirection));
-	}
-
 	const passwordToggle = event.target.closest('.password-toggle');
 	if (passwordToggle) {
 		const passwordInput = document.getElementById(passwordToggle.getAttribute('aria-controls'));
@@ -245,13 +238,14 @@ function updateWorkCarousel(carousel, index, animate = true) {
 		return;
 	}
 
+	const cloneCount = Math.min(2, slides.length);
 	const currentIndex = Number(carousel.dataset.carouselIndex || 0);
 	const nextIndex = ((index % slides.length) + slides.length) % slides.length;
-	let position = slides.length > 1 ? nextIndex + 1 : nextIndex;
+	let position = slides.length > 1 ? nextIndex + cloneCount : nextIndex;
 	if (slides.length > 1 && index < 0 && currentIndex === 0) {
-		position = 0;
+		position = cloneCount - 1;
 	} else if (slides.length > 1 && index >= slides.length && currentIndex === slides.length - 1) {
-		position = slides.length + 1;
+		position = slides.length + cloneCount;
 	}
 
 	const trackTransition = track.style.transition;
@@ -263,9 +257,6 @@ function updateWorkCarousel(carousel, index, animate = true) {
 	const activeSlide = track.children[position];
 	const offset = activeSlide.offsetLeft - (viewport.clientWidth - activeSlide.offsetWidth) / 2;
 	track.style.transform = `translate3d(-${offset}px, 0, 0)`;
-	carousel.querySelectorAll('[data-carousel-direction]').forEach((button) => {
-		button.disabled = slides.length < 2;
-	});
 
 	if (!animate) {
 		track.getBoundingClientRect();
@@ -273,7 +264,7 @@ function updateWorkCarousel(carousel, index, animate = true) {
 	}
 }
 
-function initializeWorkCarouselGestures(carousel) {
+function initializeWorkCarouselGestures(carousel, autoplay) {
 	const viewport = carousel.querySelector('.work-carousel__viewport');
 	const track = carousel.querySelector('[data-carousel-track]');
 	let activePointerId = null;
@@ -285,10 +276,11 @@ function initializeWorkCarouselGestures(carousel) {
 	let suppressClick = false;
 
 	viewport.addEventListener('pointerdown', (event) => {
-		if (!event.isPrimary || event.button !== 0 || event.target.closest('.work-carousel__button')) {
+		if (!event.isPrimary || event.button !== 0) {
 			return;
 		}
 
+		autoplay.pause();
 		activePointerId = event.pointerId;
 		startX = event.clientX;
 		startY = event.clientY;
@@ -307,8 +299,7 @@ function initializeWorkCarouselGestures(carousel) {
 				return;
 			}
 
-			const transform = window.getComputedStyle(track).transform;
-			startTranslationX = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
+			startTranslationX = track.getBoundingClientRect().left - viewport.getBoundingClientRect().left;
 			previousTransition = track.style.transition;
 			track.style.transition = 'none';
 			isDragging = true;
@@ -347,6 +338,7 @@ function initializeWorkCarouselGestures(carousel) {
 
 		activePointerId = null;
 		isDragging = false;
+		autoplay.resume();
 	};
 
 	viewport.addEventListener('pointerup', (event) => finishDrag(event, true));
@@ -364,8 +356,6 @@ function initializeWorkCarouselGestures(carousel) {
 
 function initializeWorkCarouselAutoplay(carousel, slideCount) {
 	let timer = null;
-	let isHovered = false;
-	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	const pause = () => {
 		if (timer !== null) {
@@ -378,9 +368,7 @@ function initializeWorkCarouselAutoplay(carousel, slideCount) {
 		pause();
 		if (
 			slideCount < 2
-			|| motionPreference.matches
 			|| document.hidden
-			|| isHovered
 			|| carousel.contains(document.activeElement)
 		) {
 			return;
@@ -392,18 +380,9 @@ function initializeWorkCarouselAutoplay(carousel, slideCount) {
 		}, 5000);
 	};
 
-	carousel.addEventListener('pointerenter', () => {
-		isHovered = true;
-		pause();
-	});
-	carousel.addEventListener('pointerleave', () => {
-		isHovered = false;
-		resume();
-	});
 	carousel.addEventListener('focusin', pause);
 	carousel.addEventListener('focusout', () => window.setTimeout(resume, 0));
 	document.addEventListener('visibilitychange', resume);
-	motionPreference.addEventListener('change', resume);
 	resume();
 
 	return { pause, resume };
@@ -428,16 +407,18 @@ function initializeWorkCarousels() {
 		const track = carousel.querySelector('[data-carousel-track]');
 		const slides = Array.from(track.querySelectorAll('.work-carousel__slide'));
 		if (slides.length > 1) {
-			const firstClone = slides[0].cloneNode(true);
-			const lastClone = slides[slides.length - 1].cloneNode(true);
-			[firstClone, lastClone].forEach((clone) => {
+			const cloneSlide = (slide) => {
+				const clone = slide.cloneNode(true);
 				clone.dataset.carouselClone = 'true';
 				clone.setAttribute('aria-hidden', 'true');
 				clone.setAttribute('inert', '');
 				clone.querySelectorAll('a').forEach((link) => link.replaceWith(...link.childNodes));
-			});
-			track.append(firstClone);
-			track.prepend(lastClone);
+				return clone;
+			};
+			const firstClones = slides.slice(0, 2).map(cloneSlide);
+			const lastClones = slides.slice(-2).map(cloneSlide);
+			lastClones.reverse().forEach((clone) => track.prepend(clone));
+			firstClones.forEach((clone) => track.append(clone));
 		}
 
 		track.addEventListener('transitionend', (event) => {
@@ -446,15 +427,16 @@ function initializeWorkCarousels() {
 			}
 
 			const position = Number(carousel.dataset.carouselPosition);
-			if (position === 0) {
+			const cloneCount = Math.min(2, slides.length);
+			if (position === cloneCount - 1) {
 				updateWorkCarousel(carousel, slides.length - 1, false);
-			} else if (position === slides.length + 1) {
+			} else if (position === slides.length + cloneCount) {
 				updateWorkCarousel(carousel, 0, false);
 			}
 		});
 		updateWorkCarousel(carousel, 0, false);
-		initializeWorkCarouselGestures(carousel);
 		const autoplay = initializeWorkCarouselAutoplay(carousel, slides.length);
+		initializeWorkCarouselGestures(carousel, autoplay);
 		initializeWorkCarouselLightbox(carousel, autoplay);
 	});
 }

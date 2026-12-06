@@ -8,7 +8,7 @@ use RuntimeException;
 
 final class NavigationRepository
 {
-	private const ALLOWED_TARGETS = ['#sluzby', '#o-spolecnosti', '#reference', '#kontakt'];
+	private const ALLOWED_TARGETS = ['#sluzby', '#o-spolecnosti', '#reference', '#fotogalerie', '#kontakt'];
 
 	public function __construct(private readonly DatabaseConnectionFactory $connections)
 	{
@@ -25,6 +25,7 @@ final class NavigationRepository
 				: $items;
 		}
 
+		$this->ensureDefaultItems($connection);
 		$sql = 'SELECT id, label, target, sort_order, is_visible FROM navigation_items';
 		if ($visibleOnly) {
 			$sql .= ' WHERE is_visible = 1';
@@ -87,6 +88,29 @@ final class NavigationRepository
 		} catch (\Throwable $error) {
 			$connection->rollBack();
 			throw $error;
+		}
+	}
+
+	private function ensureDefaultItems(PDO $connection): void
+	{
+		$existingTargets = $connection->query('SELECT target FROM navigation_items')->fetchAll(PDO::FETCH_COLUMN);
+		$existingTargets = array_map('strval', $existingTargets);
+		$statement = $connection->prepare(
+			'INSERT INTO navigation_items (label, target, sort_order, is_visible)
+			VALUES (:label, :target, :sort_order, :is_visible)',
+		);
+
+		foreach (require dirname(__DIR__, 2) . '/data/navigation.php' as $item) {
+			if (in_array($item['target'], $existingTargets, true)) {
+				continue;
+			}
+			$statement->execute([
+				'label' => $item['label'],
+				'target' => $item['target'],
+				'sort_order' => $item['sort_order'],
+				'is_visible' => $item['is_visible'],
+			]);
+			$existingTargets[] = $item['target'];
 		}
 	}
 
