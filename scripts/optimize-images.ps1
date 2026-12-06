@@ -6,7 +6,6 @@ $sourceDirectory = Join-Path $projectRoot 'source-assets\originals'
 $destinationDirectory = Join-Path $projectRoot 'www\assets\images'
 $images = @(
     @{ Source = '20201007_145853.jpg'; Destination = 'about-roadside.jpg' },
-    @{ Source = '20210113_125835.jpg'; Destination = 'measurement-room-wide.jpg' },
     @{ Source = '20220815_151158.jpg'; Destination = 'measurement-meter-outdoor.jpg' },
     @{ Source = '20230314_105924.jpg'; Destination = 'outdoor-measurement.jpg' },
     @{ Source = '20230613_090824.jpg'; Destination = 'measurement-room.jpg' }
