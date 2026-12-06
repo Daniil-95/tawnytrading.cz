@@ -14,8 +14,8 @@ final class ImagesPresenter extends AuthenticatedPresenter
 {
 	private const IMAGES = [
 		'hero_main' => ['key' => 'home.image.hero_main', 'label' => 'Hlavní fotografie úvodní sekce'],
-		'hero_equipment' => ['key' => 'home.image.hero_equipment', 'label' => 'Fotografie měřicího vybavení'],
-		'hero_room' => ['key' => 'home.image.hero_room', 'label' => 'Fotografie měření v interiéru'],
+		'hero_equipment' => ['key' => 'home.image.hero_equipment', 'label' => 'Druhá fotografie úvodní sekce'],
+		'hero_room' => ['key' => 'home.image.hero_room', 'label' => 'Třetí fotografie úvodní sekce'],
 		'about' => ['key' => 'home.image.about', 'label' => 'Fotografie společnosti'],
 	];
 
