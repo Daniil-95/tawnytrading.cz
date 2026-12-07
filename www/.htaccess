@@ -1,4 +1,3 @@
-Options -Indexes
 DirectoryIndex index.php
 
 <IfModule mod_deflate.c>
@@ -27,6 +26,22 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
 	RewriteEngine On
+	# Preserve WEDOS routing for alias domains and subdomains.
+	RewriteCond %{REQUEST_URI} !^domains/
+	RewriteCond %{REQUEST_URI} !^/domains/
+	RewriteCond %{HTTP_HOST} ^(www\.)?(.*)$
+	RewriteCond %{DOCUMENT_ROOT}/domains/%2 -d
+	RewriteRule (.*) domains/%2/$1 [DPI]
+	RewriteCond %{REQUEST_URI} !^subdom/
+	RewriteCond %{REQUEST_URI} !^/subdom/
+	RewriteCond %{HTTP_HOST} ^(www\.)?(.*)\.([^\.]*)\.([^\.]*)$
+	RewriteCond %{DOCUMENT_ROOT}/subdom/%2 -d
+	RewriteRule (.*) subdom/%2/$1 [DPI]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^domains/[^/]+/(.+[^/])$ /$1/ [R]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^subdom/[^/]+/(.+[^/])$ /$1/ [R]
+
 	RewriteCond %{REQUEST_FILENAME} !-f
 	RewriteCond %{REQUEST_FILENAME} !-d
 	RewriteRule ^ index.php [QSA,L]

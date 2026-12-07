@@ -47,6 +47,10 @@ if (!in_array($environment, ['local', 'production'], true)) {
 	throw new RuntimeException('APP_ENV must be "local" or "production".');
 }
 $configurator->setDebugMode($environment === 'local');
+if ($environment === 'production' && PHP_SAPI !== 'cli') {
+	ini_set('display_errors', '0');
+	ini_set('log_errors', '1');
+}
 
 $environmentConfig = $environment === 'local' ? $localConfig : $productionConfig;
 if (!is_file($environmentConfig)) {

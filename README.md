@@ -65,6 +65,8 @@ composer assets:css
 Get-ChildItem -Recurse -File -Include *.php | ForEach-Object { php -l $_.FullName }
 ```
 
+Postup pro WEDOS Webhosting včetně FTP struktury, databáze a PHP rozšíření je v [DEPLOY-WEDOS.md](DEPLOY-WEDOS.md).
+
 ## Struktura projektu
 
 - `app/` — veřejná část, administrace, databázový model a konfigurace
