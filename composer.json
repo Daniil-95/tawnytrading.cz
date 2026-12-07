@@ -16,7 +16,8 @@
     "latte/latte": "^3.0"
   },
   "require-dev": {
-    "scssphp/scssphp": "^2.0"
+    "scssphp/scssphp": "^2.0",
+    "tracy/tracy": "^2.10"
   },
   "autoload": {
     "psr-4": {

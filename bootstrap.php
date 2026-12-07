@@ -47,6 +47,13 @@ if (!in_array($environment, ['local', 'production'], true)) {
 	throw new RuntimeException('APP_ENV must be "local" or "production".');
 }
 $configurator->setDebugMode($environment === 'local');
+if ($environment === 'local') {
+	$tracyLogDirectory = APP_ROOT . '/temp/log';
+	if (!is_dir($tracyLogDirectory) && !mkdir($tracyLogDirectory, 0775, true) && !is_dir($tracyLogDirectory)) {
+		throw new RuntimeException('Cannot create the local Tracy log directory.');
+	}
+	$configurator->enableTracy($tracyLogDirectory);
+}
 if ($environment === 'production' && PHP_SAPI !== 'cli') {
 	ini_set('display_errors', '0');
 	ini_set('log_errors', '1');
