@@ -10,6 +10,7 @@ abstract class AuthenticatedPresenter extends BasePresenter
 	protected function startup(): void
 	{
 		parent::startup();
+		$this->getHttpResponse()->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 		$userId = $this->adminSession()->userId;
 		if (
 			(!is_int($userId) && !ctype_digit((string) ($userId ?? '')))

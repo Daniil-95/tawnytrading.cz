@@ -19,6 +19,19 @@ abstract class BasePresenter extends Presenter
 	{
 		parent::startup();
 		$this->setLayout(APP_ROOT . '/app/Common/templates/@layout.latte');
+
+		$response = $this->getHttpResponse();
+		$response->setHeader('X-Content-Type-Options', 'nosniff');
+		$response->setHeader('X-Frame-Options', 'SAMEORIGIN');
+		$response->setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+		$response->setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=()');
+		$requestPath = $this->getHttpRequest()->getUrl()->getPath();
+		if ($requestPath === '/admin' || str_starts_with($requestPath, '/admin/')) {
+			$response->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+		}
+		if ($this->getHttpRequest()->isSecured()) {
+			$response->setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+		}
 	}
 
 	protected function beforeRender(): void

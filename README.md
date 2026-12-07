@@ -57,6 +57,14 @@ Web poběží na `http://127.0.0.1:8000`; přihlášení do administrace je na `
 
 Lokální konfigurace `app/config/local.neon` a produkční konfigurace `app/config/production.neon` obsahují přihlašovací údaje a nepatří do Gitu. Příklady jsou v `app/config/*.neon.example`. Veřejný kořen webu je `www/`; produkční závislosti a soubory lze nasadit přes FTP.
 
+Před nasazením nastavte `APP_ENV=production` (nebo zkopírujte příklad na `app/config/production.neon`) a spusťte:
+
+```powershell
+composer validate --no-check-publish
+composer assets:css
+Get-ChildItem -Recurse -File -Include *.php | ForEach-Object { php -l $_.FullName }
+```
+
 ## Struktura projektu
 
 - `app/` — veřejná část, administrace, databázový model a konfigurace

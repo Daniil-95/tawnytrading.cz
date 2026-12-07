@@ -16,6 +16,12 @@ final class LoginPresenter extends BasePresenter
 		parent::__construct();
 	}
 
+	protected function startup(): void
+	{
+		parent::startup();
+		$this->getHttpResponse()->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+	}
+
 	public function renderDefault(): void
 	{
 		if (!empty($this->adminSession()->userId)) {

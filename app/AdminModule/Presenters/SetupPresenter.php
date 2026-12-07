@@ -27,6 +27,7 @@ final class SetupPresenter extends BasePresenter
 	protected function startup(): void
 	{
 		parent::startup();
+		$this->getHttpResponse()->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
 		$this->requireSetupAvailable();
 		$this->template->isAdmin = true;
 		$this->template->noIndex = true;
